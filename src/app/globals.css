@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --forest: #142d25;
+  --forest-deep: #0d1f19;
+  --forest-light: #1d3e33;
+  --gold: #b99a60;
+  --gold-light: #d2b987;
+  --gold-muted: #8f7443;
+  --ivory: #f5f1e8;
+  --ivory-warm: #ece5d6;
+  --ivory-light: #faf8f3;
+  --charcoal: #202320;
+  --charcoal-muted: #4a4f4a;
+  --turmeric: #c38b23;
+  --turmeric-deep: #9e6e16;
+  --border-light: rgba(20, 45, 37, 0.12);
+  --border-dark: rgba(245, 241, 232, 0.14);
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-light: var(--forest-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-muted: var(--gold-muted);
+  --color-ivory: var(--ivory);
+  --color-ivory-warm: var(--ivory-warm);
+  --color-ivory-light: var(--ivory-light);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-muted: var(--charcoal-muted);
+  --color-turmeric: var(--turmeric);
+  --color-turmeric-deep: var(--turmeric-deep);
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory);
+  color: var(--charcoal);
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--forest);
+  color: var(--ivory);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory-warm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-muted);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gold) 20%,
+    var(--gold) 80%,
+    transparent 100%
+  );
+  opacity: 0.35;
+}
+
+.grain-overlay {
+  background-image: radial-gradient(rgba(245, 241, 232, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
