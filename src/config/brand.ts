@@ -73,13 +73,13 @@ export const brandConfig: BrandConfig = {
   contact: {
     tradeEmail: "trade@deccanoriginspices.com",
     qualityEmail: "quality@deccanoriginspices.com",
-    phoneDisplay: "+91 22 0000 0000",
-    phoneHref: "tel:+912200000000",
-    whatsappDisplay: "+91 98000 00000",
-    headquartersCity: "Mumbai",
+    phoneDisplay: "+91 9579437409",
+    phoneHref: "tel:+919579437409",
+    whatsappDisplay: "+91 9579437409",
+    headquartersCity: "Pune",
     headquartersCountry: "India",
     registeredAddress:
-      "Commercial Trade Desk, Mumbai, Maharashtra, India (Full Registered Address Configurable)",
+      "Commercial Trade Desk, Pune, Maharashtra, India (Full Registered Address Configurable)",
     businessHours: "Mon – Sat · 09:30 – 18:30 IST (US Trade Desk Overlap Available)",
   },
   commercial: {
