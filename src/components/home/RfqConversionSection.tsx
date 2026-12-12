@@ -57,7 +57,7 @@ export function RfqConversionSection() {
                 Commercial Enquiry
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-ivory leading-[1.08]">
-                Let's Discuss Your Requirements.
+                Let&apos;s Discuss Your Requirements.
               </h2>
               <p className="text-sm text-ivory/75 leading-relaxed">
                 Tell us what you are looking for. Our trade desk will coordinate product details, samples and commercial quotations.

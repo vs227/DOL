@@ -6,8 +6,6 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-import { ArrowRight } from "lucide-react";
-import { brandConfig } from "@/config/brand";
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
@@ -19,9 +17,11 @@ const BG = "#141614"; // warm charcoal
 
 const dp = { className: "d", pathLength: 1 } as const;
 
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
 const pt = (cx: number, cy: number, r: number, deg: number) => ({
-  x: cx + r * Math.cos((deg * Math.PI) / 180),
-  y: cy - r * Math.sin((deg * Math.PI) / 180),
+  x: r2(cx + r * Math.cos((deg * Math.PI) / 180)),
+  y: r2(cy - r * Math.sin((deg * Math.PI) / 180)),
 });
 
 const wave = (y: number, amp: number, len: number, w: number) => {
@@ -44,137 +44,292 @@ const Sacks = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const FARM_ROWS = [
-  { y: 470, s: 0.56, xs: [140, 300, 460, 620, 780, 940, 1100] },
-  { y: 505, s: 0.78, xs: [210, 390, 570, 750, 930] },
-  { y: 548, s: 1, xs: [110, 310, 510, 710, 910, 1100] },
-];
-const LEAVES = [
-  { lean: -62, h: 150, w: 16 },
-  { lean: -28, h: 190, w: 18 },
-  { lean: 0, h: 215, w: 20 },
-  { lean: 30, h: 185, w: 18 },
-  { lean: 64, h: 148, w: 16 },
-];
-const leafPath = (x: number, y: number, h: number, lean: number, w: number) => {
-  const mx = x + lean * 0.5;
-  const my = y - h * 0.55;
-  return `M${x} ${y} Q${mx - w} ${my} ${x + lean} ${y - h} Q${mx + w} ${my} ${x} ${y}Z`;
+/* ================================================================== */
+/*  Scene 1: dawn over the turmeric fields                             */
+/*  The sun rises behind the ridges, coconut palms stand on the        */
+/*  skyline and rows of turmeric plants grow in, in perspective.       */
+/* ================================================================== */
+
+const HORIZON = 392;
+
+// Blend gold into the charcoal background -> opaque tones, so nearer
+// rows properly hide the rows behind them.
+const mixGold = (f: number) => {
+  const c = (a: number, b: number) => Math.round(a + (b - a) * f);
+  const hx = (n: number) => n.toString(16).padStart(2, "0");
+  return `#${hx(c(20, 214))}${hx(c(22, 170))}${hx(c(20, 72))}`;
 };
-const FARM = FARM_ROWS.flatMap((row, r) =>
-  row.xs.flatMap((x, p) =>
-    LEAVES.map((l, li) => ({
-      key: `${r}-${p}-${li}`,
-      d: leafPath(x, row.y, l.h * row.s, l.lean * row.s, l.w * row.s),
-    }))
-  )
-);
+
+const LEAVES = [
+  { lean: -58, h: 112, w: 17 },
+  { lean: -26, h: 142, w: 19 },
+  { lean: 2, h: 162, w: 21 },
+  { lean: 30, h: 138, w: 19 },
+  { lean: 60, h: 108, w: 17 },
+];
+
+const PLANT_ROWS = [-3, -2, -1, 0, 1, 2, 3];
+const PLANT_DEPTHS = [0.1, 0.24, 0.44, 0.72, 1];
+
+const PLANTS = PLANT_DEPTHS.flatMap((s) => {
+  const y = HORIZON + 190 * s;
+  const sc = 0.26 + 0.74 * s;
+  return PLANT_ROWS.map((k) => {
+    const x = 600 + k * 200 * s;
+    return {
+      key: `${s}-${k}`,
+      fill: mixGold(0.1 + 0.1 * s),
+      line: 0.4 + 0.55 * s,
+      sw: 1.2 + 0.8 * s,
+      ribs: s >= 0.44,
+      leaves: LEAVES.map((l, i) => {
+        const h = l.h * sc;
+        const lean = l.lean * sc;
+        const w = l.w * sc;
+        const tx = x + lean;
+        const ty = y - h;
+        const mx = x + lean * 0.5;
+        const my = y - h * 0.55;
+        return {
+          key: i,
+          d: `M${x} ${y} Q${mx - w} ${my} ${tx} ${ty} Q${mx + w} ${my} ${x} ${y}Z`,
+          rib: `M${x} ${y} Q${mx} ${my} ${tx} ${ty}`,
+        };
+      }),
+    };
+  });
+});
+
+// Furrow lines converge on the vanishing point and run through every plant row
+const FURROWS = PLANT_ROWS.map((k) => 600 + k * 200 * ((600 - HORIZON) / 190));
+
+const RIDGE_FAR = `M0 322 C110 296 220 308 330 290 S540 266 680 286 S960 274 1200 304 V${HORIZON + 2} H0Z`;
+const RIDGE_NEAR = `M0 356 C170 334 310 350 480 338 S810 328 1010 344 S1140 350 1200 342 V${HORIZON + 2} H0Z`;
+
+const Palm = ({ x, y, h, lean }: { x: number; y: number; h: number; lean: number }) => {
+  const cx = x + lean;
+  const cy = y - h;
+  const L = h * 0.52;
+  return (
+    <g className="s1-palm" stroke={I} strokeOpacity={0.62}>
+      <path d={`M${x} ${y} Q${r2(x + lean * 0.2)} ${r2(y - h * 0.5)} ${cx} ${cy}`} strokeWidth={3.2} />
+      {[165, 140, 112, 85, 58, 32, 8].map((a) => {
+        const r = (a * Math.PI) / 180;
+        const ex = r2(cx + L * Math.cos(r));
+        const ey = r2(cy - L * Math.sin(r) + L * 0.34);
+        const qx = r2(cx + L * 0.55 * Math.cos(r));
+        const qy = r2(cy - L * 0.55 * Math.sin(r) - L * 0.18);
+        return <path key={a} d={`M${cx} ${cy} Q${qx} ${qy} ${ex} ${ey}`} strokeWidth={2.2} />;
+      })}
+    </g>
+  );
+};
 
 function SceneFarm() {
   return (
     <>
-      <g className="s1-sun">
-        <circle cx={900} cy={300} r={130} fill={G} fillOpacity={0.09} stroke="none" />
-        <circle cx={900} cy={300} r={64} fill={G} fillOpacity={0.92} stroke="none" />
+      <defs>
+        <linearGradient id="s1-glow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={G} stopOpacity={0} />
+          <stop offset="1" stopColor={G} stopOpacity={0.22} />
+        </linearGradient>
+      </defs>
+      <rect x={0} y={150} width={1200} height={HORIZON - 150} fill="url(#s1-glow)" stroke="none" />
+
+      <g className="s1-cloud" strokeOpacity={0.24} strokeWidth={2.4}>
+        <path d="M110 108 h160 M150 126 h96" />
       </g>
-      <path
-        {...dp}
-        d="M0 462 C 200 428 380 438 560 460 S 900 438 1200 454 V 600 H0 Z"
-        fill={BG}
-        strokeOpacity={0.5}
-      />
-      {FARM_ROWS.map((r) => (
-        <path key={r.y} {...dp} d={`M0 ${r.y} H1200`} strokeOpacity={0.14} />
+      <g className="s1-cloud" strokeOpacity={0.18} strokeWidth={2.4}>
+        <path d="M470 70 h130 M500 88 h74" />
+      </g>
+
+      {/* Sun: rises from behind the ridges */}
+      <g className="s1-sun">
+        <circle className="s1-halo" cx={870} cy={214} r={104} fill={G} fillOpacity={0.1} stroke="none" />
+        <circle cx={870} cy={214} r={142} stroke={G} strokeOpacity={0.28} strokeWidth={1.8} />
+        <circle cx={870} cy={214} r={60} fill={G} fillOpacity={0.95} stroke="none" />
+      </g>
+
+      <path d={RIDGE_FAR} fill={BG} strokeOpacity={0.28} strokeWidth={2} />
+      <path d={RIDGE_NEAR} fill={BG} strokeOpacity={0.5} strokeWidth={2.2} />
+
+      <Palm x={110} y={352} h={118} lean={14} />
+      <Palm x={196} y={356} h={84} lean={-8} />
+      <Palm x={1085} y={349} h={104} lean={-12} />
+
+      {/* Field */}
+      <path d={`M0 ${HORIZON} H1200 V600 H0Z`} fill={BG} stroke="none" />
+      <path d={`M0 ${HORIZON} H1200`} strokeOpacity={0.45} strokeWidth={2} />
+      {FURROWS.map((x, i) => (
+        <path key={i} d={`M600 ${HORIZON} L${x} 600`} strokeOpacity={0.12} strokeWidth={1.6} />
       ))}
-      {FARM.map((l) => (
-        <path
-          key={l.key}
-          className="s1-leaf"
-          d={l.d}
-          fill={G}
-          fillOpacity={0.16}
-          stroke={G}
-          strokeWidth={1.2}
-          strokeOpacity={0.9}
-        />
+
+      {PLANTS.map((p) => (
+        <g key={p.key} className="s1-plant">
+          {p.leaves.map((l) => (
+            <path
+              key={l.key}
+              d={l.d}
+              fill={p.fill}
+              stroke={G}
+              strokeOpacity={p.line}
+              strokeWidth={p.sw}
+            />
+          ))}
+          {p.ribs &&
+            p.leaves.map((l) => (
+              <path key={`r${l.key}`} d={l.rib} stroke={G} strokeOpacity={p.line * 0.55} strokeWidth={1.2} />
+            ))}
+        </g>
       ))}
     </>
   );
 }
 
-const Rhizome = ({ x, y, a, cls }: { x: number; y: number; a: number; cls?: string }) => (
-  <ellipse
-    className={cls}
-    cx={x}
-    cy={y}
-    rx={26}
-    ry={9}
-    transform={`rotate(${a} ${x} ${y})`}
+/* ================================================================== */
+/*  Scene 2: processing line                                           */
+/*  boil (steam tank) > sun-dry (rack) > polish (drum) > packed bin    */
+/* ================================================================== */
+
+const Flame = ({ x, h, o }: { x: number; h: number; o: number }) => (
+  <path
+    className="s2-flame"
+    d={`M${x - 13} 520 C${x - 19} ${520 - h * 0.5} ${x - 2} ${520 - h * 0.64} ${x - 4} ${520 - h} C${x + 15} ${520 - h * 0.64} ${x + 21} ${520 - h * 0.34} ${x + 13} 520Z`}
     fill={G}
+    fillOpacity={o}
     stroke="none"
   />
 );
 
+const Finger = ({
+  x,
+  y,
+  a = 0,
+  rx = 21,
+  ry = 7,
+  cls,
+  fo = 1,
+}: {
+  x: number;
+  y: number;
+  a?: number;
+  rx?: number;
+  ry?: number;
+  cls?: string;
+  fo?: number;
+}) => (
+  <ellipse
+    className={cls}
+    cx={x}
+    cy={y}
+    rx={rx}
+    ry={ry}
+    transform={a ? `rotate(${a} ${x} ${y})` : undefined}
+    fill={G}
+    fillOpacity={fo}
+    stroke="none"
+  />
+);
+
+const TRAYS = [320, 400, 480];
+const TRAY_X = [474, 520, 566, 612, 658, 704];
+
 function SceneCuring() {
   return (
     <>
-      <path {...dp} d="M60 548 H1140" strokeOpacity={0.25} />
-      <path {...dp} d="M290 300 H550 C550 410 500 480 420 480 C340 480 290 410 290 300Z" fill={G} fillOpacity={0.07} />
-      <ellipse {...dp} cx={420} cy={300} rx={130} ry={20} />
-      <Rhizome x={365} y={298} a={-12} />
-      <Rhizome x={415} y={306} a={8} />
-      <Rhizome x={470} y={298} a={-6} />
-      <path {...dp} d="M330 548 L510 534 M345 534 L500 548" strokeWidth={2.2} />
-      <g>
-        <path className="s2-flame" d="M372 536 C362 508 388 500 382 478 C404 498 418 514 404 536Z" fill={G} fillOpacity={0.85} stroke="none" />
-        <path className="s2-flame" d="M412 536 C402 506 430 498 424 470 C448 494 458 516 444 536Z" fill={G} fillOpacity={0.7} stroke="none" />
-        <path className="s2-flame" d="M446 536 C440 516 456 510 454 494 C468 508 474 524 466 536Z" fill={G} fillOpacity={0.6} stroke="none" />
-      </g>
-      {[380, 425, 470].map((x, i) => (
-        <path
-          key={x}
-          className="s2-steam"
-          d={`M${x} 270 C ${x - 22} 240 ${x + 22} 218 ${x} 188 C ${x - 14} 164 ${x + 12} 148 ${x + 2} 120`}
-          strokeDasharray="6 12"
-          strokeOpacity={0.5 - i * 0.08}
-        />
-      ))}
+      <path d="M40 520 H1160" strokeOpacity={0.3} />
 
-      <path id="s2-arc" d="M470 290 Q 690 110 880 300" stroke="none" fill="none" />
-      <Rhizome x={470} y={290} a={0} cls="s2-fly" />
-      <Rhizome x={470} y={290} a={0} cls="s2-fly" />
-      <Rhizome x={470} y={290} a={0} cls="s2-fly" />
-      <Rhizome x={470} y={290} a={0} cls="s2-fly" />
-
-      <path {...dp} d="M815 470 L785 548 M985 470 L1015 548" />
-      <g className="s2-drum">
-        <circle {...dp} cx={900} cy={390} r={96} />
-        <circle {...dp} cx={900} cy={390} r={80} strokeOpacity={0.35} />
-        {[0, 60, 120, 180, 240, 300].map((a) => {
-          const p1 = pt(900, 390, 80, a);
-          const p2 = pt(900, 390, 96, a);
-          return <line key={a} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} />;
-        })}
-        {[
-          [868, 372, 30],
-          [925, 360, -20],
-          [900, 418, 70],
-          [858, 420, -40],
-          [940, 410, 10],
-        ].map(([x, y, a], i) => (
-          <ellipse
-            key={i}
-            className="s2-fing"
-            cx={x}
-            cy={y}
-            rx={22}
-            ry={8}
-            transform={`rotate(${a} ${x} ${y})`}
-            fill={G}
-            fillOpacity={0.5}
-            stroke="none"
+      {/* A. Boiling tank on a wood-fired furnace */}
+      <g className="s2-st">
+        {[170, 210, 250].map((x, i) => (
+          <path
+            key={x}
+            className="s2-steam"
+            d={`M${x} 258 C${x - 18} 232 ${x + 18} 212 ${x} 186 C${x - 12} 164 ${x + 10} 150 ${x + 2} 126`}
+            strokeDasharray="6 12"
+            strokeWidth={2.4}
+            strokeOpacity={0.5 - i * 0.08}
           />
         ))}
+        <path d="M130 290 V462 Q130 470 138 470 H282 Q290 470 290 462 V290" fill={BG} strokeWidth={2.4} />
+        <ellipse cx={210} cy={290} rx={80} ry={16} fill={BG} strokeWidth={2.4} />
+        <path d="M198 274 Q210 258 222 274" strokeOpacity={0.8} />
+        <path d="M130 332 H290 M130 436 H290" strokeOpacity={0.3} strokeWidth={1.6} />
+        <circle cx={210} cy={385} r={38} fill={BG} strokeWidth={2.4} />
+        <circle className="s2-liquid" cx={210} cy={385} r={31} fill={G} fillOpacity={0.55} stroke="none" />
+        <circle className="s2-bubble" cx={196} cy={398} r={4} strokeOpacity={0.85} strokeWidth={1.6} />
+        <circle className="s2-bubble" cx={216} cy={392} r={5} strokeOpacity={0.85} strokeWidth={1.6} />
+        <circle className="s2-bubble" cx={205} cy={378} r={3} strokeOpacity={0.85} strokeWidth={1.6} />
+        <rect x={130} y={470} width={160} height={50} fill={BG} strokeWidth={2.4} />
+        <path d="M175 520 V502 Q210 476 245 502 V520Z" fill="#0b0c0b" strokeOpacity={0.6} strokeWidth={2} />
+        <Flame x={192} h={26} o={0.85} />
+        <Flame x={212} h={36} o={0.95} />
+        <Flame x={232} h={24} o={0.7} />
+      </g>
+
+      {/* B. Sun-drying rack: fingers deepen in colour as they cure */}
+      <g className="s2-st">
+        <circle className="s2-sun" cx={580} cy={150} r={30} fill={G} fillOpacity={0.95} stroke="none" />
+        <g className="s2-rays" stroke={G} strokeWidth={3} strokeOpacity={0.8}>
+          {Array.from({ length: 12 }, (_, k) => {
+            const a = k * 30;
+            const p1 = pt(580, 150, 42, a);
+            const p2 = pt(580, 150, 56, a);
+            return <line key={a} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} />;
+          })}
+        </g>
+        <path d="M430 250 V520 M730 250 V520 M418 250 H742" strokeWidth={2.4} />
+        {TRAYS.map((y) => (
+          <g key={y}>
+            <path d={`M432 ${y} H728`} strokeWidth={3} />
+            <path d={`M432 ${y - 10} V${y} M728 ${y - 10} V${y}`} strokeOpacity={0.6} strokeWidth={2} />
+            {TRAY_X.map((x, i) => (
+              <Finger key={x} cls="s2-dry" x={x} y={y - 9} a={i % 2 ? 6 : -6} fo={0.55} />
+            ))}
+          </g>
+        ))}
+      </g>
+
+      {/* C. Polishing drum, hopper and packed bin */}
+      <g className="s2-st">
+        <path d="M904 446 L878 520 M1016 446 L1042 520" strokeWidth={2.4} />
+        <path d="M912 214 H1008 L986 262 H934Z" fill={BG} strokeWidth={2.4} />
+        <path d="M944 262 V278 M976 262 V278" strokeOpacity={0.7} />
+        <g className="s2-drum">
+          <circle cx={960} cy={372} r={96} fill={BG} strokeWidth={2.4} />
+          <circle cx={960} cy={372} r={80} strokeOpacity={0.3} strokeWidth={1.6} />
+          {Array.from({ length: 8 }, (_, k) => {
+            const a = k * 45;
+            const p1 = pt(960, 372, 80, a);
+            const p2 = pt(960, 372, 96, a);
+            return <line key={a} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} />;
+          })}
+          <circle cx={960} cy={372} r={10} strokeOpacity={0.8} />
+          <Finger cls="s2-fing" x={922} y={342} a={30} rx={22} ry={7.5} fo={0.35} />
+          <Finger cls="s2-fing" x={990} y={328} a={-20} rx={22} ry={7.5} fo={0.35} />
+          <Finger cls="s2-fing" x={1006} y={384} a={70} rx={22} ry={7.5} fo={0.35} />
+          <Finger cls="s2-fing" x={946} y={416} a={-40} rx={22} ry={7.5} fo={0.35} />
+          <Finger cls="s2-fing" x={908} y={392} a={10} rx={22} ry={7.5} fo={0.35} />
+        </g>
+        <path d="M1030 442 L1100 476 M1020 458 L1088 492" strokeWidth={2.4} />
+        <path d="M1088 470 V520 H1168 V470" fill={BG} strokeWidth={2.4} />
+        <Finger cls="s2-out" x={1112} y={506} rx={18} ry={6.5} />
+        <Finger cls="s2-out" x={1144} y={506} rx={18} ry={6.5} />
+        <Finger cls="s2-out" x={1126} y={493} rx={18} ry={6.5} />
+        <Finger cls="s2-out" x={1152} y={492} rx={18} ry={6.5} />
+        <Finger cls="s2-in" x={952} y={196} rx={19} ry={6.5} />
+        <Finger cls="s2-in" x={974} y={178} rx={19} ry={6.5} />
+        <Finger cls="s2-in" x={940} y={176} rx={19} ry={6.5} />
+      </g>
+
+      {/* Flow between stations */}
+      <g className="s2-flowarr">
+        <path className="s2-flow" d="M302 400 H416" stroke={G} strokeWidth={3} strokeDasharray="8 10" />
+        <path d="M406 389 L418 400 L406 411" stroke={G} strokeWidth={3} />
+      </g>
+      <g className="s2-flowarr">
+        <path className="s2-flow" d="M742 400 H852" stroke={G} strokeWidth={3} strokeDasharray="8 10" />
+        <path d="M842 389 L854 400 L842 411" stroke={G} strokeWidth={3} />
       </g>
     </>
   );
@@ -517,7 +672,7 @@ export function HeroSection() {
 
       gsap.set(q(".live-scene"), { autoAlpha: 0 });
       gsap.set(q(".sc1"), { autoAlpha: 1 });
-      gsap.set(q(".s1-leaf"), { transformOrigin: "50% 100%" });
+      gsap.set(q(".s1-plant"), { transformOrigin: "50% 100%" });
       gsap.set(q(".s3-liquid, .s3-tube, .s3-mound"), { transformOrigin: "50% 100%" });
       gsap.set(q(".s4-pile"), { transformOrigin: "50% 100%" });
       gsap.set(q(".s5-bar, .s5-fill"), { transformOrigin: "50% 100%" });
@@ -543,33 +698,25 @@ export function HeroSection() {
           .to(q(`.sc${i + 1}`), { autoAlpha: 0, duration: FADE, ease: "power1.inOut" }, fadeOutAt);
       }
 
-      // 1. Farm
-      tl.fromTo(q(".s1-sun"), { y: 140 }, { y: 0, duration: 1.2, ease: "power1.out" }, T(0))
-        .fromTo(q(".s1-leaf"), { scaleY: 0 }, { scaleY: 1, duration: 0.8, stagger: 0.008, ease: "power2.out" }, T(0) + 0.15);
+      // 1. Farm: the sun rises behind the ridges, then the rows grow in
+      tl.fromTo(q(".s1-sun"), { y: 150 }, { y: 0, duration: 1.4, ease: "power1.out" }, T(0))
+        .fromTo(
+          q(".s1-plant"),
+          { scaleY: 0 },
+          { scaleY: 1, duration: 0.7, stagger: { each: 0.022, from: "start" }, ease: "power2.out" },
+          T(0) + 0.2
+        );
 
-      // 2. Curing & polishing
-      const arc = stage.querySelector("#s2-arc");
-      const flies = q(".s2-fly");
-      if (arc && flies.length) {
-        tl.fromTo(
-          flies,
-          { opacity: 1 },
-          {
-            motionPath: {
-              path: arc as SVGPathElement,
-              align: arc as SVGPathElement,
-              alignOrigin: [0.5, 0.5],
-              autoRotate: true,
-            },
-            duration: 0.9,
-            stagger: 0.14,
-            ease: "none",
-          },
-          T(1) + 0.25
-        ).to(flies, { opacity: 0, duration: 0.1, stagger: 0.14 }, T(1) + 1.05);
-      }
-      tl.fromTo(q(".s2-drum"), { rotation: 0 }, { rotation: 540, svgOrigin: "900 390", duration: 1.5, ease: "power1.inOut" }, T(1) + 0.2)
-        .fromTo(q(".s2-fing"), { fillOpacity: 0.2 }, { fillOpacity: 1, duration: 0.9 }, T(1) + 0.6);
+      // 2. Processing: boil -> sun-dry -> polish -> packed
+      tl.fromTo(q(".s2-st"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.25, ease: "power2.out" }, T(1) + 0.05)
+        .fromTo(q(".s2-flowarr"), { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.3 }, T(1) + 0.45)
+        .fromTo(q(".s2-liquid"), { fillOpacity: 0.08 }, { fillOpacity: 0.6, duration: 0.7 }, T(1) + 0.5)
+        .fromTo(q(".s2-dry"), { fillOpacity: 0.18 }, { fillOpacity: 1, duration: 0.5, stagger: 0.03 }, T(1) + 0.8)
+        .fromTo(q(".s2-in"), { y: -36, opacity: 1 }, { y: 30, duration: 0.45, stagger: 0.14, ease: "power1.in" }, T(1) + 0.85)
+        .to(q(".s2-in"), { opacity: 0, duration: 0.08, stagger: 0.14 }, T(1) + 1.2)
+        .fromTo(q(".s2-drum"), { rotation: 0 }, { rotation: 540, svgOrigin: "960 372", duration: 1.15, ease: "power1.inOut" }, T(1) + 0.95)
+        .fromTo(q(".s2-fing"), { fillOpacity: 0.3 }, { fillOpacity: 1, duration: 0.8 }, T(1) + 1.1)
+        .fromTo(q(".s2-out"), { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.1, ease: "power2.out" }, T(1) + 1.75);
 
       // 3. Testing
       tl.fromTo(q(".s3-liquid"), { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "power2.out" }, T(2) + 0.15)
@@ -616,6 +763,12 @@ export function HeroSection() {
       gsap.set(q(".s2-flame"), { transformOrigin: "50% 100%" });
       gsap.to(q(".s2-flame"), { scaleY: 1.2, scaleX: 0.9, duration: 0.5, repeat: -1, yoyo: true, stagger: 0.15, ease: "sine.inOut" });
       gsap.to(q(".s2-steam"), { strokeDashoffset: -180, duration: 7, repeat: -1, ease: "none" });
+      gsap.fromTo(q(".s1-halo"), { scale: 0.94, opacity: 0.75, svgOrigin: "870 214" }, { scale: 1.1, opacity: 1, svgOrigin: "870 214", duration: 2.6, repeat: -1, yoyo: true, ease: "sine.inOut" });
+      gsap.to(q(".s1-cloud"), { x: 70, duration: 14, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 3 });
+      gsap.fromTo(q(".s1-palm"), { rotation: -1.2, transformOrigin: "50% 100%" }, { rotation: 1.2, transformOrigin: "50% 100%", duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.6 });
+      gsap.to(q(".s2-rays"), { rotation: 360, svgOrigin: "580 150", duration: 18, repeat: -1, ease: "none" });
+      gsap.fromTo(q(".s2-bubble"), { y: 0, opacity: 0.9 }, { y: -18, opacity: 0, duration: 1.4, repeat: -1, stagger: 0.35, ease: "none" });
+      gsap.to(q(".s2-flow"), { strokeDashoffset: -36, duration: 1.1, repeat: -1, ease: "none" });
       gsap.fromTo(q(".s3-bubble"), { y: 0, opacity: 0.8 }, { y: -90, opacity: 0, duration: 2.2, repeat: -1, stagger: 0.5, ease: "none" });
       gsap.to(q(".s4-gear"), { rotation: 360, svgOrigin: "600 380", duration: 6, repeat: -1, ease: "none" });
       gsap.fromTo(q(".s4-drop"), { y: 0, opacity: 1 }, { y: 40, opacity: 0.2, duration: 0.7, repeat: -1, stagger: 0.14, ease: "none" });

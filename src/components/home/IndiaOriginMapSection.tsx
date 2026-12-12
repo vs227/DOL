@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, MapPin } from "lucide-react";
 import { indiaOriginRegions } from "@/data/india-origins";
 import indiaStatesData from "@/data/india-states-paths.json";
@@ -24,11 +23,11 @@ export function IndiaOriginMapSection() {
               Agricultural Geography
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-forest">
-              From India's Spice Regions
+              From India&apos;s Spice Regions
             </h2>
           </div>
           <p className="max-w-md text-xs sm:text-sm text-charcoal-muted leading-relaxed">
-            Exploring India's established spice-growing regions to source products suited to international requirements.
+            Exploring India&apos;s established spice-growing regions to source products suited to international requirements.
           </p>
         </Reveal>
 
