@@ -24,14 +24,11 @@ export function IndiaOriginMapSection() {
               Agricultural Geography
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-forest">
-              Regional Spice Belts{" "}
-              <span className="italic text-turmeric-deep">Across India.</span>
+              From India's Spice Regions
             </h2>
           </div>
           <p className="max-w-md text-xs sm:text-sm text-charcoal-muted leading-relaxed">
-            Explore India&apos;s primary spice-producing states and botanical
-            terroirs. Regions shown represent established agricultural belts and
-            potential sourcing zones for order-based procurement.
+            Exploring India's established spice-growing regions to source products suited to international requirements.
           </p>
         </Reveal>
 
@@ -52,7 +49,6 @@ export function IndiaOriginMapSection() {
                     Regional Spice Hub
                   </span>
                 </div>
-                <span className="text-forest/60">Mercator Projection</span>
               </div>
 
               {/* 4K-Crisp Vector Map of All Indian States */}
@@ -236,27 +232,15 @@ export function IndiaOriginMapSection() {
               <div className="grid grid-cols-1 gap-4 pt-2 text-sm">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-muted">
-                    Agro-Climatic Profile
+                    Region Profile
                   </p>
                   <p className="text-charcoal/85 mt-1">
                     {activeRegion.climateProfile}
                   </p>
                 </div>
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-muted">
-                    Procurement Characteristics
-                  </p>
-                  <p className="text-charcoal-muted mt-1 leading-relaxed">
-                    {activeRegion.agriculturalNote}
-                  </p>
-                </div>
               </div>
 
               <div className="pt-3 border-t border-forest/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-[11px] text-charcoal-muted">
-                  *Sourcing subject to seasonal harvest &amp; partner lot
-                  qualification.
-                </p>
                 <Link
                   href="/sourcing"
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-forest hover:text-turmeric-deep transition-colors shrink-0"
@@ -264,23 +248,6 @@ export function IndiaOriginMapSection() {
                   <span>Full Origin Guide</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-              </div>
-            </div>
-
-            {/* Atmospheric Kerala Landscape Strip */}
-            <div className="relative h-32 w-full overflow-hidden border border-forest/15">
-              <Image
-                src="/images/india-origin-landscape.jpg"
-                alt="Misty spice plantation hills in Southern India Western Ghats"
-                fill
-                sizes="(max-width: 1024px) 100vw, 600px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/45 to-transparent flex items-center px-6">
-                <p className="font-serif text-lg italic text-ivory max-w-sm">
-                  &ldquo;Authentic agricultural origin paired with disciplined
-                  post-harvest laboratory verification.&rdquo;
-                </p>
               </div>
             </div>
           </div>

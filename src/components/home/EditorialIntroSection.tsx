@@ -17,8 +17,7 @@ export function EditorialIntroSection() {
               Indian Own-Brand Bulk Supply
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[3.25rem] font-normal text-forest leading-[1.12] tracking-[-0.01em]">
-              Authentic Indian spices, graded to specification and exported for
-              global food brands.
+              Rooted in India. Connected to the World.
             </h2>
           </Reveal>
 
@@ -28,28 +27,26 @@ export function EditorialIntroSection() {
             className="lg:col-span-5 lg:border-l lg:border-forest/15 lg:pl-10 space-y-6"
           >
             <p className="text-base text-charcoal/85 leading-relaxed">
-              {brandConfig.name} supplies bulk Indian spices—whole, ground,
-              crushed, and custom-milled—to food manufacturers, seasoning
-              houses, and ingredient importers. Every lot is delivered under
-              clear technical parameters, food-grade export packaging, and
-              batch-specific verification.
+              Deccan Origin brings Indian spices to international markets through
+              specification-led sourcing, quality verification and dependable
+              bulk supply.
             </p>
 
             <div className="grid grid-cols-2 gap-6 pt-4 border-t border-forest/12">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-muted">
-                  Supply Formats
+                  Supply
                 </p>
                 <p className="font-serif text-xl text-forest mt-1">
-                  Whole · Ground · Crushed
+                  Bulk Wholesale
                 </p>
               </div>
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-muted">
-                  Evaluation &amp; Trust
+                  Verification
                 </p>
                 <p className="font-serif text-xl text-forest mt-1">
-                  Samples &amp; Lot COA
+                  Specification-led
                 </p>
               </div>
             </div>

@@ -72,20 +72,23 @@ export function GlobalTradeSection() {
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-ivory/10">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold mb-2.5">
-              Export Corridors
+              Global Supply
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-ivory">
-              Indian Export Gateways to{" "}
-              <span className="italic text-gold-light">Global Ports.</span>
+              From India to the World.
             </h2>
+            <p className="text-sm text-ivory/70 mt-3 max-w-xl">
+              Bulk spice supply for international markets, with shipment arrangements tailored to buyer requirements.
+            </p>
           </div>
-          <Link
-            href="/global-trade"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-gold hover:text-gold-light transition-colors shrink-0"
-          >
-            <span>Logistics &amp; Incoterms</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="shrink-0 text-right">
+            <span className="text-xs text-gold font-mono block">
+              Bulk shipments · FOB / CFR / CIF
+            </span>
+            <span className="text-[11px] text-ivory/50">
+              Destination-specific requirements
+            </span>
+          </div>
         </Reveal>
 
         {/* Simplified Interactive Split: Hoverable Corridor List + Clean Vector Atlas */}

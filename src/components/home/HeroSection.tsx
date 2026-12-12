@@ -659,45 +659,32 @@ export function HeroSection() {
       <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="h-[1px] w-10 bg-gold" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
-                {brandConfig.commercial.businessModel} · India to Global Markets
-              </span>
-            </div>
-
             <h1
               ref={headlineRef}
-              className="font-serif text-[2.75rem] sm:text-[4rem] lg:text-[5.25rem] xl:text-[5.85rem] font-normal leading-[0.98] tracking-[-0.015em] text-ivory"
+              className="font-serif text-[2.5rem] sm:text-[3.75rem] md:text-[4.5rem] lg:text-[5.25rem] font-normal leading-[1.02] tracking-[-0.015em] text-ivory"
             >
-              <span className="hero-line block">Indian Bulk Spices.</span>
-              <span className="hero-line block italic text-gold-light">
-                Supplied to Specification.
+              <span className="hero-line block text-ivory">Indian by Origin.</span>
+              <span className="hero-line block italic text-gold-muted mt-1 sm:mt-1.5">
+                Global by Nature.
               </span>
             </h1>
 
-            <p className="mt-7 max-w-2xl text-base sm:text-lg text-ivory/80 font-light leading-relaxed">
-              Own-brand Indian whole, ground, and custom-milled spices—led by{" "}
-              <strong className="font-medium text-ivory">
-                Alleppey &amp; Erode Turmeric
-              </strong>
-              —exported in bulk to international food manufacturers,
-              seasoning blenders, and bulk spice importers worldwide.
+            <p className="mt-6 sm:mt-7 max-w-xl text-base sm:text-lg text-ivory/80 font-light leading-relaxed">
+              An Indian bulk spice supplier serving the global food and ingredient industry.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-8 sm:mt-9 flex flex-wrap items-center gap-4">
               <Link
-                href="/rfq"
-                className="inline-flex items-center gap-2.5 bg-gold text-forest-deep px-7 py-4 text-xs uppercase tracking-[0.14em] font-semibold hover:bg-gold-light transition-colors"
+                href="/products"
+                className="inline-flex items-center justify-center gap-2.5 bg-gold text-forest-deep px-7 py-3.5 sm:py-4 text-xs uppercase tracking-[0.14em] font-semibold hover:bg-gold-light transition-colors min-w-[160px]"
               >
-                <span>Request Bulk Quotation</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Explore Our Portfolio</span>
               </Link>
               <Link
-                href="/turmeric"
-                className="inline-flex items-center gap-2.5 border border-ivory/35 text-ivory px-7 py-4 text-xs uppercase tracking-[0.14em] font-medium hover:border-gold hover:text-gold transition-colors"
+                href="/rfq"
+                className="inline-flex items-center justify-center gap-2.5 border border-ivory/35 text-ivory px-7 py-3.5 sm:py-4 text-xs uppercase tracking-[0.14em] font-medium hover:border-gold hover:text-gold transition-colors min-w-[160px]"
               >
-                <span>Explore Flagship Turmeric</span>
+                <span>Trade Enquiries</span>
               </Link>
             </div>
           </div>
@@ -728,30 +715,6 @@ export function HeroSection() {
                   </svg>
                 </div>
               ))}
-            </div>
-
-            <div className="border-t border-ivory/15 pt-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
-                Flagship Program
-              </p>
-              <p className="font-serif text-2xl text-ivory mt-1">
-                4.0% &amp; 4.5%+ Target Curcumin
-              </p>
-              <p className="text-xs text-ivory/65 mt-1 leading-relaxed">
-                Whole cured fingers &amp; custom-milled powder, verified by
-                lot-specific third-party COA.
-              </p>
-            </div>
-            <div className="border-t border-ivory/15 pt-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
-                Commercial Scope
-              </p>
-              <p className="text-sm text-ivory/90 mt-1">
-                FCL &amp; Palletized LCL · FOB / CIF / CFR
-              </p>
-              <p className="text-xs text-ivory/65 mt-1">
-                International import &amp; lot-COA documentation ready.
-              </p>
             </div>
           </div>
         </div>

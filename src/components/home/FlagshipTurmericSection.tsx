@@ -62,15 +62,10 @@ export function FlagshipTurmericSection() {
                 Flagship Botanical · Curcuma longa
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-forest leading-[1.1]">
-                Whole Fingers &amp; Custom-Milled Powder,{" "}
-                <span className="italic text-turmeric-deep">
-                  Calibrated by Curcumin.
-                </span>
+                Turmeric. Our Signature Spice.
               </h2>
               <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed mt-4">
-                Turmeric is our commercial cornerstone. We procure single-origin
-                and blended harvest lots across Erode, Sangli, and Alleppey
-                belts to meet buyer curcumin, colour, and microbiology targets.
+                Selected Indian turmeric in whole and ground forms, with grades tailored to buyer requirements.
               </p>
             </div>
 
@@ -96,52 +91,27 @@ export function FlagshipTurmericSection() {
               })}
             </div>
 
-            {/* Active Grade Specification Matrix */}
+            {/* Highlights */}
             <div className="space-y-3 text-sm">
               <div className="flex justify-between gap-4 py-2 border-b border-forest/10">
-                <span className="text-charcoal-muted">Primary Origin</span>
-                <span className="font-medium text-forest text-right">
-                  {selectedGrade.origin}
-                </span>
+                <span className="text-charcoal-muted">Available Forms</span>
+                <span className="font-medium text-forest text-right">Whole fingers &amp; ground powder</span>
               </div>
               <div className="flex justify-between gap-4 py-2 border-b border-forest/10">
                 <span className="text-charcoal-muted">Target Curcumin</span>
-                <span className="font-mono text-xs text-turmeric-deep font-medium text-right">
-                  {selectedGrade.curcumin}
-                </span>
-              </div>
-              <div className="flex justify-between gap-4 py-2 border-b border-forest/10">
-                <span className="text-charcoal-muted">Mesh / Form</span>
-                <span className="font-mono text-xs text-forest text-right">
-                  {selectedGrade.mesh}
-                </span>
-              </div>
-              <div className="flex justify-between gap-4 py-2 border-b border-forest/10">
-                <span className="text-charcoal-muted">Moisture Limit</span>
-                <span className="font-mono text-xs text-forest text-right">
-                  {selectedGrade.moisture}
-                </span>
+                <span className="font-mono text-xs text-turmeric-deep font-medium text-right">4.0% and 4.5%+ grades</span>
               </div>
               <p className="text-xs text-charcoal-muted leading-relaxed pt-2">
-                <strong className="text-forest font-medium">Applications:</strong>{" "}
-                {selectedGrade.useCase} All specifications remain subject to
-                confirmed supplier availability and batch-specific testing.
+                *Grades are subject to availability and batch verification.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
-                href="/turmeric"
+                href="/rfq?product=turmeric"
                 className="inline-flex items-center gap-2 bg-forest text-ivory px-6 py-3.5 text-xs uppercase tracking-[0.14em] font-semibold hover:bg-forest-deep transition-colors"
               >
-                <span>Explore Turmeric Program</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/sample-request?product=turmeric"
-                className="inline-flex items-center gap-2 border border-forest/35 text-forest px-6 py-3.5 text-xs uppercase tracking-[0.14em] font-semibold hover:border-forest transition-colors"
-              >
-                <span>Request Turmeric Sample</span>
+                <span>Enquire About Turmeric</span>
               </Link>
             </div>
           </Reveal>

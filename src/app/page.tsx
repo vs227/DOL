@@ -7,8 +7,6 @@ import { FlagshipTurmericSection } from "@/components/home/FlagshipTurmericSecti
 import { IndiaOriginMapSection } from "@/components/home/IndiaOriginMapSection";
 import { QualityAssuranceSection } from "@/components/home/QualityAssuranceSection";
 import { SupplyChainJourneySection } from "@/components/home/SupplyChainJourneySection";
-import { IndustriesSection } from "@/components/home/IndustriesSection";
-import { PackagingSection } from "@/components/home/PackagingSection";
 import { GlobalTradeSection } from "@/components/home/GlobalTradeSection";
 import { RfqConversionSection } from "@/components/home/RfqConversionSection";
 
@@ -24,8 +22,6 @@ export default function HomePage() {
         <IndiaOriginMapSection />
         <QualityAssuranceSection />
         <SupplyChainJourneySection />
-        <IndustriesSection />
-        <PackagingSection />
         <GlobalTradeSection />
         <RfqConversionSection />
       </main>

@@ -50,74 +50,66 @@ function QualitySchematic({ index }: { index: number }) {
   }
 }
 
+const concisePillars = [
+  {
+    title: "Product Integrity",
+    detail: "Spices selected against agreed quality specifications."
+  },
+  {
+    title: "Quality Verification",
+    detail: "Batch-specific testing and Certificates of Analysis, as agreed."
+  },
+  {
+    title: "Food-Grade Packaging",
+    detail: "Hygienic packaging suited to international bulk supply."
+  },
+  {
+    title: "Export Documentation",
+    detail: "Applicable documentation aligned with destination requirements."
+  }
+];
+
 export function QualityAssuranceSection() {
   return (
     <section className="bg-ivory text-charcoal py-24 lg:py-32 border-b border-forest/10">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Sticky Left Column */}
-          <Reveal className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          {/* Left Column */}
+          <Reveal className="lg:col-span-5 space-y-6">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-turmeric-deep">
-              Quality, Hygiene &amp; Credentials
+              Quality Assurance
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-forest leading-[1.1]">
-              Documented Purity.{" "}
-              <span className="italic text-turmeric-deep">
-                Verifiable Lot Credentials.
-              </span>
+              Quality You Can Verify.
             </h2>
             <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed">
-              International buyers require clear technical evidence before
-              committing to bulk supply. We provide evaluation samples,
-              lot-specific third-party Certificates of Analysis, and verifiable
-              Indian export registrations through our compliance centre.
+              Clear product specifications, batch-level verification and documented quality requirements form the foundation of our supply approach.
             </p>
 
-            {/* US Regulatory & Credential Clarity Box */}
-            <div className="border-l-2 border-turmeric bg-ivory-warm/70 p-5 space-y-2">
-              <div className="flex items-center gap-2 text-forest font-medium text-xs uppercase tracking-[0.12em]">
-                <FileCheck2 className="w-4 h-4 text-turmeric-deep shrink-0" />
-                <span>Global Compliance &amp; Document Verification</span>
-              </div>
-              <p className="text-xs text-charcoal-muted leading-relaxed">
-                Access applicable company registrations, export licences, and
-                technical specification sheets—structured to support international
-                import requirements including US FDA/FSVP, EU MRLs, and ASTA/ESA
-                cleanliness limits.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-4 pt-2">
+            <div className="pt-4">
               <Link
                 href="/quality"
-                className="inline-flex items-center gap-2 bg-forest text-ivory px-6 py-3.5 text-xs uppercase tracking-[0.14em] font-semibold hover:bg-forest-deep transition-colors"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-forest hover:text-turmeric-deep transition-colors"
               >
-                <span>Open Compliance Centre</span>
+                <span>View Company Credentials</span>
                 <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/sample-request"
-                className="inline-flex items-center gap-2 border border-forest/35 text-forest px-6 py-3.5 text-xs uppercase tracking-[0.14em] font-semibold hover:border-forest transition-colors"
-              >
-                <span>Request Evaluation Sample</span>
               </Link>
             </div>
           </Reveal>
 
-          {/* Right 4 Custom Technical Schematic Blocks */}
+          {/* Right 4 Concise Quality Pillars */}
           <div className="lg:col-span-7 divide-y divide-forest/15 border-t border-b border-forest/15">
-            {qualityPillars.map((pillar, idx) => (
+            {concisePillars.map((pillar, idx) => (
               <Reveal
-                key={pillar.code}
+                key={pillar.title}
                 delay={idx * 0.08}
-                className="py-8 sm:py-9 flex items-start gap-6"
+                className="py-6 sm:py-8 flex items-start gap-6"
               >
-                <QualitySchematic index={idx} />
-                <div className="space-y-2">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-turmeric-deep font-medium block">
-                    {pillar.code}
-                  </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-forest">
+                <div className="font-serif text-xl sm:text-2xl text-gold font-light shrink-0 w-8">
+                  0{idx + 1}
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-serif text-xl sm:text-2xl text-forest">
                     {pillar.title}
                   </h3>
                   <p className="text-sm text-charcoal-muted leading-relaxed">
@@ -126,34 +118,6 @@ export function QualityAssuranceSection() {
                 </div>
               </Reveal>
             ))}
-
-            {/* Testing Parameters Matrix */}
-            <div className="py-8 grid grid-cols-2 sm:grid-cols-3 gap-y-4 gap-x-6 text-xs">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-gold-muted">
-                  Chemical Screening
-                </p>
-                <p className="text-forest font-medium mt-1">
-                  Pesticide MRLs &amp; Heavy Metals
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-gold-muted">
-                  Mycotoxin &amp; Dye
-                </p>
-                <p className="text-forest font-medium mt-1">
-                  Aflatoxins (B1/B2/G1/G2) &amp; Sudan Dyes
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-gold-muted">
-                  Microbiology
-                </p>
-                <p className="text-forest font-medium mt-1">
-                  Salmonella, E. coli, TPC, Yeast &amp; Mold
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </div>

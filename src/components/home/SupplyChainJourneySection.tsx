@@ -8,6 +8,29 @@ import { Reveal } from "@/components/ui/Reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const conciseSteps = [
+  {
+    num: "01",
+    title: "Share Your Requirements",
+    desc: "Tell us what spices, grades, and quantities you require."
+  },
+  {
+    num: "02",
+    title: "Sample & Quality Evaluation",
+    desc: "Evaluate product samples and review technical parameters."
+  },
+  {
+    num: "03",
+    title: "Commercial Agreement",
+    desc: "Finalize pricing, packaging, and shipping terms."
+  },
+  {
+    num: "04",
+    title: "Supply & Shipment",
+    desc: "Order processing, quality verification, and export dispatch."
+  }
+];
+
 export function SupplyChainJourneySection() {
   const containerRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -43,21 +66,16 @@ export function SupplyChainJourneySection() {
   return (
     <section
       ref={containerRef}
-      className="bg-charcoal text-ivory py-24 lg:py-32 relative overflow-hidden"
+      className="bg-charcoal text-ivory py-24 lg:py-32 relative overflow-hidden border-b border-ivory/10"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <Reveal className="max-w-3xl mb-14">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold mb-3">
-            Export Readiness
+            Supply Process
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-ivory leading-[1.1]">
-            From Buyer Specification to{" "}
-            <span className="italic text-gold-light">Port Clearance.</span>
+            From Requirement to Delivery
           </h2>
-          <p className="text-sm sm:text-base text-ivory/70 mt-4 leading-relaxed">
-            A structured five-step export sequence built for repeatable
-            specification compliance and transparent lot verification.
-          </p>
         </Reveal>
 
         {/* Scroll-Driven Horizontal Progress Rail (Desktop) */}
@@ -68,28 +86,22 @@ export function SupplyChainJourneySection() {
           />
         </div>
 
-        {/* 5-Stage Horizontal / Responsive Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-          {supplyChainStages.map((stage, idx) => (
+        {/* 4-Stage Horizontal / Responsive Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {conciseSteps.map((step, idx) => (
             <Reveal
-              key={stage.step}
+              key={step.num}
               delay={idx * 0.08}
-              className="border-t border-ivory/15 lg:border-t-0 pt-6 lg:pt-0 space-y-3"
+              className="border-t border-ivory/15 pt-6 space-y-3"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-turmeric tracking-[0.16em] uppercase">
-                  {stage.step}
-                </span>
-                <span className="h-[1px] flex-1 bg-ivory/10 ml-3 lg:hidden" />
-              </div>
-              <h3 className="font-serif text-2xl text-ivory leading-snug">
-                {stage.title}
+              <span className="font-serif text-2xl text-gold block">
+                {step.num}
+              </span>
+              <h3 className="font-serif text-xl sm:text-2xl text-ivory leading-snug">
+                {step.title}
               </h3>
-              <p className="font-mono text-[11px] text-gold/85 uppercase tracking-[0.08em]">
-                {stage.subtitle}
-              </p>
               <p className="text-xs text-ivory/70 leading-relaxed pt-1">
-                {stage.description}
+                {step.desc}
               </p>
             </Reveal>
           ))}
