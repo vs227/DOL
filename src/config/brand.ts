@@ -71,12 +71,12 @@ export const brandConfig: BrandConfig = {
     ctaHref: "/rfq",
   },
   contact: {
-    tradeEmail: "trade@deccanoriginspices.com",
-    qualityEmail: "quality@deccanoriginspices.com",
+    tradeEmail: "vaishnavshinde186@gmail.com",
+    qualityEmail: "vaishnavshinde186@gmail.com",
     phoneDisplay: "+91 9579437409",
     phoneHref: "tel:+919579437409",
     whatsappDisplay: "+91 9579437409",
-    headquartersCity: "Pune",
+    headquartersCity: "Wai, Satara",
     headquartersCountry: "India",
     registeredAddress:
       "Commercial Trade Desk, Pune, Maharashtra, India (Full Registered Address Configurable)",
