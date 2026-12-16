@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
 import { brandConfig } from "@/config/brand";
 import { navigationConfig } from "@/config/navigation";
+import { HashLink } from "@/components/ui/HashLink";
 
 export function Footer() {
   const currentYear = 2026;
@@ -43,12 +44,12 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs">
               {navigationConfig.footerLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <HashLink
                     href={link.href}
                     className="text-ivory-light/75 hover:text-ivory-light transition-colors"
                   >
                     {link.label}
-                  </Link>
+                  </HashLink>
                 </li>
               ))}
             </ul>

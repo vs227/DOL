@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { activeOnionConfig } from "@/config/products";
 import { Reveal } from "@/components/ui/Reveal";
+import { HashLink } from "@/components/ui/HashLink";
 
 export function OnionProductsSection() {
   const product = activeOnionConfig;
@@ -131,13 +131,13 @@ export function OnionProductsSection() {
             </p>
 
             <div className="pt-1">
-              <Link
+              <HashLink
                 href="/#enquire"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:text-forest transition-colors"
               >
                 <span>Request quotation for specific grade &amp; packing</span>
                 <span aria-hidden="true">→</span>
-              </Link>
+              </HashLink>
             </div>
           </Reveal>
         </div>

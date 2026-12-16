@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   ChevronDown,
   ChevronUp,
@@ -13,13 +13,24 @@ import {
 } from "lucide-react";
 import { brandConfig } from "@/config/brand";
 import { activeOnionConfig } from "@/config/products";
+import {
+  filterCountries,
+  findExactCountry,
+  isValidEmail,
+  type CountryOption,
+} from "@/data/countries";
 import { Reveal } from "@/components/ui/Reveal";
+import { cn } from "@/lib/utils";
 
 export function EnquirySection() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [country, setCountry] = useState("");
+  const [countryOpen, setCountryOpen] = useState(false);
+  const [countryHighlight, setCountryHighlight] = useState(0);
+  const [activeDialCode, setActiveDialCode] = useState("");
   const [email, setEmail] = useState("");
+  const [emailTouched, setEmailTouched] = useState(false);
   const [phone, setPhone] = useState("");
   const [grade, setGrade] = useState("Nashik Red Onion");
 
@@ -34,14 +45,107 @@ export function EnquirySection() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [emailOptionsOpen, setEmailOptionsOpen] = useState(false);
+
+  const countryWrapRef = useRef<HTMLDivElement>(null);
+  const emailMenuRef = useRef<HTMLDivElement>(null);
+
+  const matchingCountries = filterCountries(country, 8);
+  const matchedCountry = findExactCountry(country);
+  const emailInvalid =
+    emailTouched && email.trim().length > 0 && !isValidEmail(email);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        countryWrapRef.current &&
+        !countryWrapRef.current.contains(e.target as Node)
+      ) {
+        setCountryOpen(false);
+      }
+      if (
+        emailMenuRef.current &&
+        !emailMenuRef.current.contains(e.target as Node)
+      ) {
+        setEmailOptionsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const applyCountrySelection = (selected: CountryOption) => {
+    setCountry(selected.name);
+    setCountryOpen(false);
+    setCountryHighlight(0);
+
+    // Update dial code automatically while preserving any local digits already typed
+    setPhone((prev) => {
+      const trimmed = prev.trim();
+      if (!trimmed) {
+        return `${selected.dialCode} `;
+      }
+      if (activeDialCode && trimmed.startsWith(activeDialCode)) {
+        const rest = trimmed.slice(activeDialCode.length).trimStart();
+        return `${selected.dialCode} ${rest}`;
+      }
+      if (trimmed.startsWith("+")) {
+        const rest = trimmed.replace(/^\+\d+\s*/, "");
+        return `${selected.dialCode} ${rest}`;
+      }
+      return `${selected.dialCode} ${trimmed}`;
+    });
+    setActiveDialCode(selected.dialCode);
+  };
+
+  const handleCountryInputChange = (val: string) => {
+    setCountry(val);
+    setCountryOpen(val.trim().length > 0);
+    setCountryHighlight(0);
+
+    const exact = findExactCountry(val);
+    if (exact) {
+      setActiveDialCode(exact.dialCode);
+      setPhone((prev) => {
+        const trimmed = prev.trim();
+        if (!trimmed) return `${exact.dialCode} `;
+        if (!trimmed.startsWith("+")) return `${exact.dialCode} ${trimmed}`;
+        return prev;
+      });
+    }
+  };
+
+  const handleCountryKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!countryOpen && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      setCountryOpen(true);
+      return;
+    }
+    if (!countryOpen) return;
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setCountryHighlight((i) =>
+        Math.min(i + 1, Math.max(0, matchingCountries.length - 1))
+      );
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setCountryHighlight((i) => Math.max(i - 1, 0));
+    } else if (e.key === "Enter" && matchingCountries[countryHighlight]) {
+      e.preventDefault();
+      applyCountrySelection(matchingCountries[countryHighlight]);
+    } else if (e.key === "Escape") {
+      setCountryOpen(false);
+    }
+  };
 
   const buildEnquiryText = () => {
+    const resolvedCountry = matchedCountry?.name ?? country.trim();
     const lines = [
       "DECCAN ORIGIN — ONION EXPORT ENQUIRY",
       "--------------------------------------",
       `Name: ${name.trim()}`,
       company.trim() ? `Company Name: ${company.trim()}` : null,
-      `Country: ${country.trim()}`,
+      `Country: ${resolvedCountry}`,
       `Email: ${email.trim()}`,
       `WhatsApp / Contact: ${phone.trim()}`,
       `Required Onion Grade: ${grade}`,
@@ -60,16 +164,29 @@ export function EnquirySection() {
   };
 
   const validateRequired = () => {
-    if (
-      !name.trim() ||
-      !country.trim() ||
-      !email.trim() ||
-      !phone.trim() ||
-      !grade.trim()
-    ) {
+    if (!name.trim()) {
+      setErrorMsg("Please enter your name.");
+      return false;
+    }
+    if (!country.trim() || !matchedCountry) {
+      setErrorMsg("Please select a valid country from the suggestions.");
+      setCountryOpen(true);
+      return false;
+    }
+    if (!email.trim() || !isValidEmail(email)) {
+      setEmailTouched(true);
+      setErrorMsg("Please enter a valid business email address.");
+      return false;
+    }
+    const digitsOnly = phone.replace(/\D/g, "");
+    if (digitsOnly.length < 7) {
       setErrorMsg(
-        "Please complete the required fields: Name, Country, Email, WhatsApp / Contact Number, and Required Onion Grade."
+        "Please enter a valid WhatsApp / Contact number with country code."
       );
+      return false;
+    }
+    if (!grade.trim()) {
+      setErrorMsg("Please select the required onion grade.");
       return false;
     }
     setErrorMsg("");
@@ -84,17 +201,12 @@ export function EnquirySection() {
     const accessKey =
       process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
       "f84a4b50-f12b-41a9-a148-347a5788054a";
-    if (!accessKey) {
-      setErrorMsg(
-        "Form submission key is not configured. Please use WhatsApp or Email below."
-      );
-      return;
-    }
 
     setSubmitting(true);
     setErrorMsg("");
 
     try {
+      const resolvedCountry = matchedCountry?.name ?? country.trim();
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -103,12 +215,12 @@ export function EnquirySection() {
         },
         body: JSON.stringify({
           access_key: accessKey,
-          subject: `Deccan Origin RFQ: ${grade} (${country.trim()})`,
+          subject: `Deccan Origin RFQ: ${grade} (${resolvedCountry})`,
           from_name: name.trim(),
           replyto: email.trim(),
           name: name.trim(),
           company: company.trim() || "Not specified",
-          country: country.trim(),
+          country: resolvedCountry,
           email: email.trim(),
           phone: phone.trim(),
           onion_grade: grade,
@@ -149,13 +261,36 @@ export function EnquirySection() {
     );
   };
 
-  const handleEmailFallback = () => {
+  const handleToggleEmailOptions = () => {
     if (!validateRequired()) return;
+    setEmailOptionsOpen((prev) => !prev);
+  };
+
+  const handleOpenDefaultEmail = () => {
+    if (!validateRequired()) return;
+    const resolvedCountry = matchedCountry?.name ?? country.trim();
     const subject = encodeURIComponent(
-      `Onion Export Quote Request — ${grade} (${country.trim()})`
+      `Onion Export Quote Request — ${grade} (${resolvedCountry})`
     );
     const body = encodeURIComponent(buildEnquiryText());
+    setEmailOptionsOpen(false);
     window.location.href = `mailto:${brandConfig.contact.tradeEmail}?subject=${subject}&body=${body}`;
+  };
+
+  const handleOpenOutlook = () => {
+    if (!validateRequired()) return;
+    const resolvedCountry = matchedCountry?.name ?? country.trim();
+    const to = encodeURIComponent(brandConfig.contact.tradeEmail);
+    const subject = encodeURIComponent(
+      `Onion Export Quote Request — ${grade} (${resolvedCountry})`
+    );
+    const body = encodeURIComponent(buildEnquiryText());
+    setEmailOptionsOpen(false);
+    window.open(
+      `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${subject}&body=${body}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   const handleReset = () => {
@@ -163,7 +298,9 @@ export function EnquirySection() {
     setName("");
     setCompany("");
     setCountry("");
+    setActiveDialCode("");
     setEmail("");
+    setEmailTouched(false);
     setPhone("");
     setQuantityMt("");
     setDestinationPort("");
@@ -253,8 +390,12 @@ export function EnquirySection() {
                   </h3>
                 </div>
                 <p className="text-sm text-charcoal-muted leading-relaxed">
-                  Thank you, <span className="font-medium text-charcoal">{name}</span>. Your quotation request for{" "}
-                  <span className="font-medium text-charcoal">{grade}</span> has been sent to our export desk. We will respond via email or WhatsApp.
+                  Thank you,{" "}
+                  <span className="font-medium text-charcoal">{name}</span>.
+                  Your quotation request for{" "}
+                  <span className="font-medium text-charcoal">{grade}</span> has
+                  been sent to our export desk. We will respond via email or
+                  WhatsApp.
                 </p>
                 <div className="pt-2 flex flex-wrap gap-3">
                   <button
@@ -306,7 +447,6 @@ export function EnquirySection() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Your full name"
                       className="w-full bg-ivory-light border border-forest/20 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-burgundy"
                     />
                   </div>
@@ -322,14 +462,14 @@ export function EnquirySection() {
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Importer / Trading company"
                       className="w-full bg-ivory-light border border-forest/20 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-burgundy"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
+                  {/* Country Autocomplete with Auto Dial Code */}
+                  <div ref={countryWrapRef} className="relative">
                     <label
                       htmlFor="rfq-country"
                       className="block text-xs font-medium text-forest mb-1.5"
@@ -340,12 +480,69 @@ export function EnquirySection() {
                       id="rfq-country"
                       type="text"
                       required
+                      role="combobox"
+                      aria-expanded={countryOpen}
+                      aria-autocomplete="list"
+                      aria-controls="rfq-country-listbox"
+                      autoComplete="off"
                       value={country}
-                      onChange={(e) => setCountry(e.target.value)}
-                      placeholder="e.g. UAE, Malaysia, UK"
-                      className="w-full bg-ivory-light border border-forest/20 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-burgundy"
+                      onFocus={() => {
+                        if (country.trim().length > 0) setCountryOpen(true);
+                      }}
+                      onChange={(e) => handleCountryInputChange(e.target.value)}
+                      onKeyDown={handleCountryKeyDown}
+                      className={cn(
+                        "w-full bg-ivory-light border px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-burgundy",
+                        country.trim().length > 0 && !matchedCountry && !countryOpen
+                          ? "border-burgundy/60"
+                          : "border-forest/20"
+                      )}
                     />
+
+                    {country.trim().length > 0 &&
+                      countryOpen &&
+                      matchingCountries.length > 0 && (
+                      <ul
+                        id="rfq-country-listbox"
+                        role="listbox"
+                        data-lenis-prevent
+                        className="absolute left-0 right-0 top-full mt-1 z-30 max-h-56 overflow-y-auto overscroll-contain bg-ivory-light border border-forest/25 shadow-lg divide-y divide-forest/10"
+                      >
+                        {matchingCountries.map((opt, idx) => (
+                          <li key={opt.name} role="option" aria-selected={idx === countryHighlight}>
+                            <button
+                              type="button"
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                applyCountrySelection(opt);
+                              }}
+                              onMouseEnter={() => setCountryHighlight(idx)}
+                              className={cn(
+                                "w-full text-left px-3.5 py-2 text-xs sm:text-sm flex items-center justify-between gap-2 cursor-pointer transition-colors",
+                                idx === countryHighlight
+                                  ? "bg-forest text-ivory-light"
+                                  : "text-charcoal hover:bg-ivory"
+                              )}
+                            >
+                              <span>{opt.name}</span>
+                              <span
+                                className={cn(
+                                  "font-mono text-xs",
+                                  idx === countryHighlight
+                                    ? "text-ivory-light/80"
+                                    : "text-charcoal-muted"
+                                )}
+                              >
+                                {opt.dialCode}
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
+
+                  {/* Email with Strict Validation */}
                   <div>
                     <label
                       htmlFor="rfq-email"
@@ -359,27 +556,41 @@ export function EnquirySection() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="buyer@company.com"
-                      className="w-full bg-ivory-light border border-forest/20 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-burgundy"
+                      onBlur={() => setEmailTouched(true)}
+                      className={cn(
+                        "w-full bg-ivory-light border px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-burgundy",
+                        emailInvalid ? "border-burgundy" : "border-forest/20"
+                      )}
                     />
+                    {emailInvalid && (
+                      <p className="text-[11px] text-burgundy mt-1">
+                        Enter a valid email address.
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label
-                      htmlFor="rfq-phone"
-                      className="block text-xs font-medium text-forest mb-1.5"
-                    >
-                      WhatsApp / Contact Number *
-                    </label>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label
+                        htmlFor="rfq-phone"
+                        className="block text-xs font-medium text-forest"
+                      >
+                        WhatsApp / Contact Number *
+                      </label>
+                      {matchedCountry && (
+                        <span className="font-mono text-[11px] text-charcoal-muted">
+                          {matchedCountry.dialCode}
+                        </span>
+                      )}
+                    </div>
                     <input
                       id="rfq-phone"
                       type="tel"
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+971 / +60 / +91 ..."
                       className="w-full bg-ivory-light border border-forest/20 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-burgundy"
                     />
                   </div>
@@ -456,7 +667,6 @@ export function EnquirySection() {
                             type="text"
                             value={quantityMt}
                             onChange={(e) => setQuantityMt(e.target.value)}
-                            placeholder="e.g. 28 MT (1 x 40ft Reefer)"
                             className="w-full bg-ivory-light border border-forest/20 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-burgundy"
                           />
                         </div>
@@ -495,7 +705,6 @@ export function EnquirySection() {
                             type="text"
                             value={destinationPort}
                             onChange={(e) => setDestinationPort(e.target.value)}
-                            placeholder="e.g. Jebel Ali, Port Klang, Rotterdam"
                             className="w-full bg-ivory-light border border-forest/20 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-burgundy"
                           />
                         </div>
@@ -513,7 +722,6 @@ export function EnquirySection() {
                           rows={3}
                           value={additionalNotes}
                           onChange={(e) => setAdditionalNotes(e.target.value)}
-                          placeholder="Specify FOB / CFR / CIF terms, container load schedule, or custom bag requirements."
                           className="w-full bg-ivory-light border border-forest/20 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-burgundy"
                         />
                       </div>
@@ -559,14 +767,41 @@ export function EnquirySection() {
                     <span>Send via WhatsApp</span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={handleEmailFallback}
-                    className="inline-flex items-center gap-2 border border-forest/25 text-forest px-4 py-3 text-xs font-medium hover:border-forest transition-colors cursor-pointer"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    <span>Open Email App</span>
-                  </button>
+                  <div ref={emailMenuRef} className="relative">
+                    {emailOptionsOpen && (
+                      <div
+                        role="menu"
+                        aria-label="Choose email client"
+                        className="absolute bottom-full left-0 mb-2 w-48 bg-ivory-light border border-forest/25 shadow-lg z-30 divide-y divide-forest/10"
+                      >
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={handleOpenDefaultEmail}
+                          className="w-full text-left px-3.5 py-2.5 text-xs font-medium text-charcoal hover:bg-forest hover:text-ivory-light transition-colors cursor-pointer"
+                        >
+                          Default Email App
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={handleOpenOutlook}
+                          className="w-full text-left px-3.5 py-2.5 text-xs font-medium text-charcoal hover:bg-forest hover:text-ivory-light transition-colors cursor-pointer"
+                        >
+                          Outlook
+                        </button>
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleToggleEmailOptions}
+                      aria-expanded={emailOptionsOpen}
+                      className="inline-flex items-center gap-2 border border-forest/25 text-forest px-4 py-3 text-xs font-medium hover:border-forest transition-colors cursor-pointer"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Open Email App</span>
+                    </button>
+                  </div>
                 </div>
               </form>
             )}

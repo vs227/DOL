@@ -146,8 +146,8 @@ export function MaharashtraSourcingSection() {
               </div>
               <span className="text-[11px] text-charcoal-muted">
                 {isZoomed
-                  ? "Nashik · Pune · Ahilyanagar"
-                  : "Official India Boundaries"}
+                  ? "Nashik · Pune · Ahilyanagar (Double-click for India)"
+                  : "Official India Boundaries (Double-click for Maharashtra)"}
               </span>
             </div>
 
@@ -155,6 +155,9 @@ export function MaharashtraSourcingSection() {
               <svg
                 ref={svgRef}
                 viewBox={MH_VIEWBOX.join(" ")}
+                onDoubleClick={() =>
+                  setViewMode(isZoomed ? "india" : "maharashtra")
+                }
                 className="w-full h-auto max-h-[460px] select-none"
                 role="img"
                 aria-label="Official map of India and Maharashtra onion-growing regions including Nashik, Lasalgaon, Pimpalgaon Baswant, Ahilyanagar, and Pune"

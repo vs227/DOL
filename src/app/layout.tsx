@@ -8,6 +8,7 @@ import {
 import "./globals.css";
 import { brandConfig } from "@/config/brand";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { ExportAssistant } from "@/components/chat/ExportAssistant";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-ivory-light text-charcoal font-sans antialiased">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <ExportAssistant />
       </body>
     </html>
   );

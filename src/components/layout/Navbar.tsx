@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { brandConfig } from "@/config/brand";
 import { navigationConfig } from "@/config/navigation";
+import { HashLink } from "@/components/ui/HashLink";
 import { cn } from "@/lib/utils";
 
 interface NavbarProps {
@@ -42,7 +43,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
         "fixed top-0 left-0 w-full z-50 transition-all duration-300",
         isSolid
           ? "bg-ivory-light/95 backdrop-blur-md border-b border-forest/12 text-forest py-3 shadow-[0_2px_16px_rgba(21,45,36,0.06)]"
-          : "bg-gradient-to-b from-forest-deep/80 via-forest-deep/45 to-transparent text-ivory-light py-4 sm:py-5"
+          : "bg-gradient-to-b from-black/45 via-black/15 to-transparent text-ivory-light py-4 sm:py-5"
       )}
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
@@ -80,7 +81,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
           className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] font-medium"
         >
           {navigationConfig.primary.map((item) => (
-            <Link
+            <HashLink
               key={item.href}
               href={item.href}
               className={cn(
@@ -91,9 +92,9 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
               )}
             >
               {item.label}
-            </Link>
+            </HashLink>
           ))}
-          <Link
+          <HashLink
             href={navigationConfig.cta.href}
             className={cn(
               "shrink-0 px-4 py-2.5 text-xs tracking-[0.04em] font-semibold transition-colors whitespace-nowrap border",
@@ -103,12 +104,12 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
             )}
           >
             {navigationConfig.cta.label}
-          </Link>
+          </HashLink>
         </nav>
 
         {/* Mobile Actions: Compact Quote Link + Menu Toggle */}
         <div className="flex lg:hidden items-center gap-2.5 shrink-0">
-          <Link
+          <HashLink
             href={navigationConfig.cta.href}
             onClick={closeMobile}
             className={cn(
@@ -119,7 +120,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
             )}
           >
             Quote
-          </Link>
+          </HashLink>
           <button
             type="button"
             className="p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
@@ -145,22 +146,22 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
           >
             <div className="px-5 py-4 flex flex-col text-sm font-medium">
               {navigationConfig.primary.map((item) => (
-                <Link
+                <HashLink
                   key={item.href}
                   href={item.href}
                   onClick={closeMobile}
                   className="py-3.5 border-b border-forest/10 text-charcoal hover:text-burgundy transition-colors"
                 >
                   {item.label}
-                </Link>
+                </HashLink>
               ))}
-              <Link
+              <HashLink
                 href={navigationConfig.cta.href}
                 onClick={closeMobile}
                 className="mt-5 mb-2 text-center px-5 py-3 bg-forest text-ivory-light hover:bg-burgundy transition-colors font-semibold"
               >
                 {navigationConfig.cta.label}
-              </Link>
+              </HashLink>
             </div>
           </motion.nav>
         )}

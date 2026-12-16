@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
+import { HashLink } from "@/components/ui/HashLink";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -78,10 +78,10 @@ export function HeroSection() {
           sizes="100vw"
           className="object-cover object-[70%_center] sm:object-center"
         />
-        {/* Directional dark scrim concentrated behind left text, keeping right-side onions natural & bright */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0C1C15]/88 via-[#0C1C15]/48 to-transparent" />
-        {/* Subtle top scrim for navbar legibility */}
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0C1C15]/65 to-transparent" />
+        {/* Neutral warm-dark directional scrim behind left text—preserves natural onion & burlap colors without green tint */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#11100E]/82 via-[#11100E]/38 to-transparent" />
+        {/* Soft neutral top scrim for navbar legibility */}
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#11100E]/50 via-[#11100E]/18 to-transparent" />
       </div>
 
       {/* Vertically Centered Editorial Copy */}
@@ -102,19 +102,19 @@ export function HeroSection() {
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
-            <Link
+            <HashLink
               href="/#enquire"
               className="inline-flex items-center justify-center gap-2 bg-[#F7F4EC] text-forest px-6 py-3.5 text-sm font-semibold hover:bg-white transition-colors"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
+            </HashLink>
+            <HashLink
               href="/#products"
               className="inline-flex items-center justify-center gap-2 border border-[#F7F4EC]/55 text-[#F7F4EC] px-6 py-3.5 text-sm font-medium hover:bg-[#F7F4EC]/12 transition-colors"
             >
               <span>View Products</span>
-            </Link>
+            </HashLink>
           </div>
         </div>
       </div>
