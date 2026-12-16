@@ -63,7 +63,7 @@ export function HeroSection() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-[82svh] sm:min-h-[100svh] flex items-center overflow-hidden bg-[#10211A] text-ivory-light"
+      className="relative min-h-[100dvh] flex items-center overflow-hidden bg-[#10211A] text-ivory-light"
     >
       {/* Full-Width Photographic Backdrop */}
       <div

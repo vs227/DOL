@@ -42,8 +42,8 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
       className={cn(
         "fixed top-0 left-0 w-full z-50 transition-all duration-300",
         isSolid
-          ? "bg-ivory-light/95 backdrop-blur-md border-b border-forest/12 text-forest py-2.5 sm:py-3 shadow-[0_2px_16px_rgba(21,45,36,0.06)]"
-          : "bg-gradient-to-b from-black/45 via-black/15 to-transparent text-ivory-light py-3 sm:py-5"
+          ? "bg-ivory-light/95 backdrop-blur-md border-b border-forest/12 text-forest py-4 shadow-[0_2px_16px_rgba(21,45,36,0.06)]"
+          : "bg-gradient-to-b from-black/45 via-black/15 to-transparent text-ivory-light py-4 sm:py-5"
       )}
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
@@ -56,17 +56,17 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
           <Image
             src="/images/golden-leaf-badge.png"
             alt={`${brandConfig.name} Logo`}
-            width={40}
-            height={40}
-            className="w-7 h-7 sm:w-9 sm:h-9 object-contain shrink-0"
+            width={48}
+            height={48}
+            className="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0"
           />
           <div className="flex flex-col">
-            <span className="font-serif text-[15px] sm:text-lg lg:text-xl tracking-[0.1em] sm:tracking-[0.12em] font-semibold uppercase leading-none whitespace-nowrap">
+            <span className="font-serif text-[19px] sm:text-xl lg:text-[1.35rem] tracking-[0.09em] sm:tracking-[0.13em] font-semibold uppercase leading-none whitespace-nowrap">
               {brandConfig.name}
             </span>
             <span
               className={cn(
-                "text-[10px] tracking-[0.06em] mt-0.5 hidden sm:block transition-colors whitespace-nowrap",
+                "text-[10px] sm:text-[11px] tracking-[0.06em] mt-0.5 transition-colors whitespace-nowrap",
                 isSolid ? "text-charcoal-muted" : "text-ivory-light/80"
               )}
             >
@@ -78,7 +78,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
         {/* Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] font-medium"
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-sm font-medium"
         >
           {navigationConfig.primary.map((item) => (
             <HashLink
@@ -108,12 +108,12 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
         </nav>
 
         {/* Mobile Actions: Compact Quote Link + Menu Toggle */}
-        <div className="flex lg:hidden items-center gap-2.5 shrink-0">
+        <div className="flex lg:hidden items-center gap-3 shrink-0">
           <HashLink
             href={navigationConfig.cta.href}
             onClick={closeMobile}
             className={cn(
-              "px-3 py-1.5 text-xs font-semibold whitespace-nowrap border transition-colors",
+              "px-3.5 py-2 text-xs font-semibold whitespace-nowrap border transition-colors",
               isSolid
                 ? "bg-forest text-ivory-light border-forest"
                 : "bg-ivory-light text-forest border-ivory-light"
@@ -128,7 +128,7 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
           </button>
         </div>
       </div>
