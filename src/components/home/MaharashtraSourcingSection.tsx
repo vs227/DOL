@@ -82,16 +82,16 @@ export function MaharashtraSourcingSection() {
   return (
     <section
       id="sourcing"
-      className="scroll-mt-20 bg-ivory text-charcoal py-16 lg:py-24 border-b border-forest/10"
+      className="scroll-mt-20 bg-ivory text-charcoal py-10 sm:py-16 lg:py-24 border-b border-forest/10"
     >
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 space-y-7 sm:space-y-10">
         {/* Header */}
-        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2.5 max-w-xl">
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-forest leading-tight">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+          <div className="space-y-2 sm:space-y-2.5 max-w-xl">
+            <h2 className="font-serif text-2xl sm:text-4xl lg:text-[2.75rem] font-normal text-forest leading-tight">
               Sourced from Maharashtra
             </h2>
-            <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed">
+            <p className="text-[13px] sm:text-base text-charcoal-muted leading-relaxed">
               We focus on sourcing onions from established growing regions of Maharashtra, with selection based on crop availability, quality and buyer requirements.
             </p>
           </div>
@@ -436,7 +436,7 @@ export function MaharashtraSourcingSection() {
                 </span>
               </div>
 
-              <h3 className="font-serif text-2xl sm:text-3xl text-forest">
+              <h3 className="font-serif text-xl sm:text-3xl text-forest">
                 {activeHub.name}
               </h3>
 
@@ -444,7 +444,7 @@ export function MaharashtraSourcingSection() {
                 {activeHub.role}
               </p>
 
-              <p className="text-sm text-charcoal-muted leading-relaxed">
+              <p className="text-[13px] sm:text-sm text-charcoal-muted leading-relaxed">
                 {activeHub.note}
               </p>
             </div>

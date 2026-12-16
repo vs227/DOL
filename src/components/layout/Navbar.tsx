@@ -42,8 +42,8 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
       className={cn(
         "fixed top-0 left-0 w-full z-50 transition-all duration-300",
         isSolid
-          ? "bg-ivory-light/95 backdrop-blur-md border-b border-forest/12 text-forest py-3 shadow-[0_2px_16px_rgba(21,45,36,0.06)]"
-          : "bg-gradient-to-b from-black/45 via-black/15 to-transparent text-ivory-light py-4 sm:py-5"
+          ? "bg-ivory-light/95 backdrop-blur-md border-b border-forest/12 text-forest py-2.5 sm:py-3 shadow-[0_2px_16px_rgba(21,45,36,0.06)]"
+          : "bg-gradient-to-b from-black/45 via-black/15 to-transparent text-ivory-light py-3 sm:py-5"
       )}
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
@@ -58,10 +58,10 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
             alt={`${brandConfig.name} Logo`}
             width={40}
             height={40}
-            className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
+            className="w-7 h-7 sm:w-9 sm:h-9 object-contain shrink-0"
           />
           <div className="flex flex-col">
-            <span className="font-serif text-base sm:text-lg lg:text-xl tracking-[0.12em] font-semibold uppercase leading-none whitespace-nowrap">
+            <span className="font-serif text-[15px] sm:text-lg lg:text-xl tracking-[0.1em] sm:tracking-[0.12em] font-semibold uppercase leading-none whitespace-nowrap">
               {brandConfig.name}
             </span>
             <span

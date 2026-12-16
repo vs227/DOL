@@ -327,18 +327,18 @@ export function EnquirySection() {
   return (
     <section
       id="enquire"
-      className="scroll-mt-20 bg-ivory-light text-charcoal py-16 lg:py-24"
+      className="scroll-mt-20 bg-ivory-light text-charcoal py-10 sm:py-16 lg:py-24"
     >
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-start">
           {/* Left: Direct Contact */}
           <div id="contact" className="scroll-mt-24 lg:col-span-5">
-            <Reveal className="space-y-6">
-              <div className="space-y-3">
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-forest leading-tight">
+            <Reveal className="space-y-4 sm:space-y-6">
+              <div className="space-y-2 sm:space-y-3">
+                <h2 className="font-serif text-2xl sm:text-4xl lg:text-[2.75rem] font-normal text-forest leading-tight">
                   Request a Quote
                 </h2>
-                <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed">
+                <p className="text-[13px] sm:text-base text-charcoal-muted leading-relaxed">
                   Share your onion requirements for availability, specifications and export pricing.
                 </p>
               </div>
@@ -420,7 +420,7 @@ export function EnquirySection() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="border border-forest/15 bg-ivory p-5 sm:p-8 space-y-4"
+                className="border border-forest/15 bg-ivory p-4 sm:p-8 space-y-3.5 sm:space-y-4"
               >
                 {/* Honeypot */}
                 <input

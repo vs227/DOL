@@ -288,9 +288,9 @@ export function ExportAssistant() {
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => setOpen(true)}
             aria-label="Open Onion Export Desk"
-            className="inline-flex items-center gap-2.5 bg-forest text-ivory-light px-4 py-3 text-xs font-semibold tracking-[0.03em] shadow-lg border border-ivory-light/15 hover:bg-burgundy transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 bg-forest text-ivory-light px-3.5 py-2.5 sm:px-4 sm:py-3 text-[11px] sm:text-xs font-semibold tracking-[0.03em] shadow-lg border border-ivory-light/15 hover:bg-burgundy transition-colors cursor-pointer"
           >
-            <MessageSquare className="w-4 h-4" />
+            <MessageSquare className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>Export Desk</span>
           </motion.button>
         ) : (
@@ -303,7 +303,7 @@ export function ExportAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="w-[calc(100vw-2rem)] sm:w-[390px] h-[540px] max-h-[82dvh] flex flex-col bg-ivory-light text-charcoal border border-forest/20 shadow-2xl origin-bottom-right"
+            className="w-[calc(100vw-1.5rem)] sm:w-[390px] h-[460px] sm:h-[540px] max-h-[78dvh] flex flex-col bg-ivory-light text-charcoal border border-forest/20 shadow-2xl origin-bottom-right"
           >
             {/* Simple Human Header (No Company Name, No Online Dot, No Logo) */}
             <div className="bg-forest text-ivory-light px-4 py-3 flex items-center justify-between gap-2 shrink-0">

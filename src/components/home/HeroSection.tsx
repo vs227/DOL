@@ -63,7 +63,7 @@ export function HeroSection() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-[100svh] flex items-center overflow-hidden bg-[#10211A] text-ivory-light"
+      className="relative min-h-[82svh] sm:min-h-[100svh] flex items-center overflow-hidden bg-[#10211A] text-ivory-light"
     >
       {/* Full-Width Photographic Backdrop */}
       <div
@@ -85,33 +85,33 @@ export function HeroSection() {
       </div>
 
       {/* Vertically Centered Editorial Copy */}
-      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-12">
-        <div ref={contentRef} className="max-w-xl space-y-5">
-          <p className="text-xs sm:text-[13px] font-medium tracking-[0.06em] text-ivory-light/85">
+      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 pt-20 pb-10 sm:pt-24 sm:pb-12">
+        <div ref={contentRef} className="max-w-xl space-y-3.5 sm:space-y-5">
+          <p className="text-[11px] sm:text-[13px] font-medium tracking-[0.06em] text-ivory-light/85">
             Indian Onion Supplier &amp; Exporter
           </p>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-semibold leading-[1.06] tracking-[-0.025em] text-[#FAF8F4]">
+          <h1 className="font-display text-[2rem] sm:text-5xl lg:text-[4rem] font-semibold leading-[1.08] sm:leading-[1.06] tracking-[-0.025em] text-[#FAF8F4]">
             Fresh from India.
             <br />
             Supplied Worldwide.
           </h1>
 
-          <p className="text-sm sm:text-base text-ivory-light/88 leading-relaxed max-w-md">
+          <p className="text-[13px] sm:text-base text-ivory-light/88 leading-relaxed max-w-md">
             Fresh red and pink onions from Maharashtra, graded and packed for international wholesale markets.
           </p>
 
-          <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+          <div className="pt-1.5 sm:pt-2 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
             <HashLink
               href="/#enquire"
-              className="inline-flex items-center justify-center gap-2 bg-[#F7F4EC] text-forest px-6 py-3.5 text-sm font-semibold hover:bg-white transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-[#F7F4EC] text-forest px-5 py-3 sm:px-6 sm:py-3.5 text-[13px] sm:text-sm font-semibold hover:bg-white transition-colors"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-4 h-4" />
             </HashLink>
             <HashLink
               href="/#products"
-              className="inline-flex items-center justify-center gap-2 border border-[#F7F4EC]/55 text-[#F7F4EC] px-6 py-3.5 text-sm font-medium hover:bg-[#F7F4EC]/12 transition-colors"
+              className="inline-flex items-center justify-center gap-2 border border-[#F7F4EC]/55 text-[#F7F4EC] px-5 py-3 sm:px-6 sm:py-3.5 text-[13px] sm:text-sm font-medium hover:bg-[#F7F4EC]/12 transition-colors"
             >
               <span>View Products</span>
             </HashLink>

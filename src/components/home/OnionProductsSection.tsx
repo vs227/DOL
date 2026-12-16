@@ -11,21 +11,21 @@ export function OnionProductsSection() {
   return (
     <section
       id="products"
-      className="scroll-mt-20 bg-ivory-light text-charcoal py-16 lg:py-24 border-b border-forest/10"
+      className="scroll-mt-20 bg-ivory-light text-charcoal py-10 sm:py-16 lg:py-24 border-b border-forest/10"
     >
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-14 lg:space-y-18">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 space-y-9 sm:space-y-14 lg:space-y-18">
         {/* Section Header */}
-        <Reveal className="max-w-2xl space-y-3">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-forest leading-tight">
+        <Reveal className="max-w-2xl space-y-2 sm:space-y-3">
+          <h2 className="font-serif text-2xl sm:text-4xl lg:text-[2.75rem] font-normal text-forest leading-tight">
             {product.sectionHeading}
           </h2>
-          <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed">
+          <p className="text-[13px] sm:text-base text-charcoal-muted leading-relaxed">
             {product.sectionDescription}
           </p>
         </Reveal>
 
         {/* Varieties Showcase — Clean Photographic Split */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
           {product.varieties.map((variety, index) => (
             <Reveal
               key={variety.id}
@@ -41,16 +41,16 @@ export function OnionProductsSection() {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-              <div className="space-y-2 pt-1">
+              <div className="space-y-1.5 pt-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-serif text-2xl sm:text-3xl text-forest">
+                  <h3 className="font-serif text-xl sm:text-3xl text-forest">
                     {variety.name}
                   </h3>
-                  <span className="text-xs font-medium text-burgundy">
+                  <span className="text-[11px] sm:text-xs font-medium text-burgundy">
                     {variety.tradeTerms}
                   </span>
                 </div>
-                <p className="text-sm text-charcoal-muted leading-relaxed">
+                <p className="text-[13px] sm:text-sm text-charcoal-muted leading-relaxed">
                   {variety.description}
                 </p>
               </div>
@@ -59,14 +59,14 @@ export function OnionProductsSection() {
         </div>
 
         {/* Commercial Specifications & Market Grades */}
-        <div className="pt-4 border-t border-forest/12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="pt-4 border-t border-forest/12 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
           {/* Commercial Specifications */}
-          <Reveal className="lg:col-span-6 space-y-4">
-            <h3 className="font-serif text-2xl sm:text-3xl text-forest">
+          <Reveal className="lg:col-span-6 space-y-3 sm:space-y-4">
+            <h3 className="font-serif text-xl sm:text-3xl text-forest">
               Commercial Specifications
             </h3>
 
-            <dl className="divide-y divide-forest/10 border-t border-b border-forest/12 text-sm">
+            <dl className="divide-y divide-forest/10 border-t border-b border-forest/12 text-[13px] sm:text-sm">
               {product.specifications.map((row) => (
                 <div
                   key={row.label}
@@ -88,13 +88,13 @@ export function OnionProductsSection() {
           </Reveal>
 
           {/* Onion Grades & Packing */}
-          <Reveal delay={0.08} className="lg:col-span-6 space-y-4">
-            <h3 className="font-serif text-2xl sm:text-3xl text-forest">
+          <Reveal delay={0.08} className="lg:col-span-6 space-y-3 sm:space-y-4">
+            <h3 className="font-serif text-xl sm:text-3xl text-forest">
               {product.gradesSectionHeading}
             </h3>
 
             <div className="overflow-x-auto border-t border-b border-forest/12">
-              <table className="w-full text-left border-collapse text-sm">
+              <table className="w-full text-left border-collapse text-[13px] sm:text-sm">
                 <thead>
                   <tr className="border-b border-forest/15 text-xs text-charcoal-muted">
                     <th className="py-3 pr-4 font-semibold text-forest">

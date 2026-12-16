@@ -27,16 +27,16 @@ export function ExportMarketsSection() {
   return (
     <section
       id="export-markets"
-      className="scroll-mt-20 bg-forest-deep text-ivory-light py-16 lg:py-24 border-b border-ivory-light/10"
+      className="scroll-mt-20 bg-forest-deep text-ivory-light py-10 sm:py-16 lg:py-24 border-b border-ivory-light/10"
     >
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 space-y-6 sm:space-y-10">
         {/* Header */}
-        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-ivory-light leading-tight">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+          <div className="space-y-2 sm:space-y-2.5 max-w-2xl">
+            <h2 className="font-serif text-2xl sm:text-4xl lg:text-[2.75rem] font-normal text-ivory-light leading-tight">
               Export Markets
             </h2>
-            <p className="text-sm sm:text-base text-ivory-light/75 leading-relaxed">
+            <p className="text-[13px] sm:text-base text-ivory-light/75 leading-relaxed">
               We welcome enquiries from international importers and wholesale buyers across global markets, with shipment arrangements subject to destination regulations and commercial agreement under FOB, CFR, or CIF terms.
             </p>
           </div>

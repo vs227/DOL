@@ -10,8 +10,8 @@ export function Footer() {
 
   return (
     <footer className="bg-forest-deep text-ivory-light border-t border-forest/20">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-ivory-light/10">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 pb-7 sm:pb-10 border-b border-ivory-light/10">
           {/* Brand Identity */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
