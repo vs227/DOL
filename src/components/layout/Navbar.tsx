@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { brandConfig } from "@/config/brand";
+import { navigationConfig } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
 interface NavbarProps {
@@ -18,16 +20,12 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 32);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
-  // Lock page scroll while the mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
@@ -35,86 +33,133 @@ export function Navbar({ forceSolid = false }: NavbarProps) {
     };
   }, [mobileOpen]);
 
-  const isSolid = forceSolid || scrolled || mobileOpen;
-
-  const closeMobile = () => {
-    setMobileOpen(false);
-  };
+  const isSolid = forceSolid || scrolled || mobileOpen || pathname !== "/";
+  const closeMobile = () => setMobileOpen(false);
 
   return (
     <header
       className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300",
+        "fixed top-0 left-0 w-full z-50 transition-all duration-300",
         isSolid
-          ? "bg-ivory/95 backdrop-blur-sm border-b border-forest/10 text-forest py-4"
-          : "bg-transparent text-ivory py-6"
+          ? "bg-ivory-light/95 backdrop-blur-md border-b border-forest/12 text-forest py-3 shadow-[0_2px_16px_rgba(21,45,36,0.06)]"
+          : "bg-gradient-to-b from-forest-deep/80 via-forest-deep/45 to-transparent text-ivory-light py-4 sm:py-5"
       )}
     >
-      <div className="max-w-[1400px] mx-auto px-6 min-[1448px]:px-0 flex items-center justify-between">
-        {/* Logo & Brand Name */}
-        <Link href="/" className="flex items-center gap-2 hover:outline-none" onClick={closeMobile}>
-          <img src="/images/golden-leaf-badge.png" alt="Logo" className="w-10 h-10 object-contain" />
-          <span className="font-serif text-lg sm:text-xl tracking-[0.14em] font-semibold uppercase leading-none">
-            {brandConfig.name}
-          </span>
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
+        {/* Brand Logo & Name */}
+        <Link
+          href="/"
+          onClick={closeMobile}
+          className="flex items-center gap-2.5 sm:gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
+        >
+          <Image
+            src="/images/golden-leaf-badge.png"
+            alt={`${brandConfig.name} Logo`}
+            width={40}
+            height={40}
+            className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
+          />
+          <div className="flex flex-col">
+            <span className="font-serif text-base sm:text-lg lg:text-xl tracking-[0.12em] font-semibold uppercase leading-none whitespace-nowrap">
+              {brandConfig.name}
+            </span>
+            <span
+              className={cn(
+                "text-[10px] tracking-[0.06em] mt-0.5 hidden sm:block transition-colors whitespace-nowrap",
+                isSolid ? "text-charcoal-muted" : "text-ivory-light/80"
+              )}
+            >
+              Maharashtra, India
+            </span>
+          </div>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-4 text-[11px] uppercase tracking-[0.2em] font-medium">
-          {[{ label: "Products", href: "/spices" }, { label: "Quality", href: "/quality" }, { label: "Origins", href: "/sourcing" }, { label: "Global Trade", href: "/global-trade" }, { label: "About", href: "/about" }].map((item) => (
-            <Link key={item.href} href={item.href} className="opacity-80 hover:opacity-100 transition-opacity">
+        {/* Desktop Navigation */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] font-medium"
+        >
+          {navigationConfig.primary.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "transition-colors duration-200 whitespace-nowrap py-1",
+                isSolid
+                  ? "text-charcoal/85 hover:text-burgundy"
+                  : "text-ivory-light/90 hover:text-ivory-light"
+              )}
+            >
               {item.label}
             </Link>
           ))}
           <Link
-            href="/rfq"
+            href={navigationConfig.cta.href}
             className={cn(
-              "px-4 py-2 border transition-all",
-              isSolid ? "border-forest hover:bg-forest hover:text-ivory" : "border-ivory/30 hover:bg-ivory hover:text-forest"
+              "shrink-0 px-4 py-2.5 text-xs tracking-[0.04em] font-semibold transition-colors whitespace-nowrap border",
+              isSolid
+                ? "bg-forest text-ivory-light border-forest hover:bg-burgundy hover:border-burgundy"
+                : "bg-ivory-light text-forest border-ivory-light hover:bg-burgundy hover:text-ivory-light hover:border-burgundy"
             )}
           >
-            Request a Quote
+            {navigationConfig.cta.label}
           </Link>
         </nav>
 
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden p-1"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Actions: Compact Quote Link + Menu Toggle */}
+        <div className="flex lg:hidden items-center gap-2.5 shrink-0">
+          <Link
+            href={navigationConfig.cta.href}
+            onClick={closeMobile}
+            className={cn(
+              "px-3 py-1.5 text-xs font-semibold whitespace-nowrap border transition-colors",
+              isSolid
+                ? "bg-forest text-ivory-light border-forest"
+                : "bg-ivory-light text-forest border-ivory-light"
+            )}
+          >
+            Quote
+          </Link>
+          <button
+            type="button"
+            className="p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
+            aria-label="Mobile Navigation"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden absolute left-0 top-full w-full bg-ivory text-forest border-b border-forest/10 shadow-xl max-h-[calc(100dvh-4.5rem)] overflow-y-auto"
+            className="lg:hidden absolute left-0 top-full w-full bg-ivory-light text-forest border-b border-forest/15 shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto"
           >
-            <div className="px-6 py-4 flex flex-col text-[13px] uppercase tracking-[0.18em] font-medium">
-              {[{ label: "Products", href: "/spices" }, { label: "Quality", href: "/quality" }, { label: "Origins", href: "/sourcing" }, { label: "Global Trade", href: "/global-trade" }, { label: "About", href: "/about" }].map((item) => (
+            <div className="px-5 py-4 flex flex-col text-sm font-medium">
+              {navigationConfig.primary.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={closeMobile}
-                  className="py-4 border-b border-forest/10"
+                  className="py-3.5 border-b border-forest/10 text-charcoal hover:text-burgundy transition-colors"
                 >
                   {item.label}
                 </Link>
               ))}
               <Link
-                href="/rfq"
+                href={navigationConfig.cta.href}
                 onClick={closeMobile}
-                className="mt-6 mb-2 text-center px-4 py-3 border border-forest hover:bg-forest hover:text-ivory transition-colors"
+                className="mt-5 mb-2 text-center px-5 py-3 bg-forest text-ivory-light hover:bg-burgundy transition-colors font-semibold"
               >
-                Request Quote
+                {navigationConfig.cta.label}
               </Link>
             </div>
           </motion.nav>

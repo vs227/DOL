@@ -1,123 +1,115 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin } from "lucide-react";
+import Image from "next/image";
+import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
 import { brandConfig } from "@/config/brand";
-import { cn } from "@/lib/utils";
+import { navigationConfig } from "@/config/navigation";
 
 export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-forest-deep text-ivory border-t border-gold/25">
-      {/* Compact Brand Header */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8 border-b border-ivory/10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-4">
+    <footer className="bg-forest-deep text-ivory-light border-t border-forest/20">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-ivory-light/10">
+          {/* Brand Identity */}
+          <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <img
+              <Image
                 src="/images/golden-leaf-badge.png"
-                alt={`${brandConfig.name} Emblem`}
+                alt={`${brandConfig.name} Logo`}
+                width={40}
+                height={40}
                 className="w-10 h-10 object-contain"
               />
               <div>
-                <span className="font-serif text-lg tracking-[0.14em] uppercase text-ivory font-semibold block leading-none">
+                <span className="font-serif text-lg tracking-[0.14em] uppercase text-ivory-light font-semibold block leading-none">
                   {brandConfig.name}
                 </span>
-                <p className="text-[10px] text-gold tracking-[0.14em] uppercase mt-0.5">
+                <p className="text-[11px] text-ivory-light/70 tracking-[0.12em] uppercase mt-1">
                   {brandConfig.tagline}
                 </p>
               </div>
             </div>
-          </div>
-          <div className="lg:col-span-8">
-            <div className="flex flex-col lg:flex-row justify-end gap-4">
-              <Link
-                href="/spices"
-                className="text-ivory/75 hover:text-gold transition-colors text-xs uppercase tracking-[0.12em]"
-              >
-                Products
-              </Link>
-              <Link
-                href="/quality"
-                className="text-ivory/75 hover:text-gold transition-colors text-xs uppercase tracking-[0.12em]"
-              >
-                Quality
-              </Link>
-              <Link
-                href="/sourcing"
-                className="text-ivory/75 hover:text-gold transition-colors text-xs uppercase tracking-[0.12em]"
-              >
-                Origins
-              </Link>
-              <Link
-                href="/global-trade"
-                className="text-ivory/75 hover:text-gold transition-colors text-xs uppercase tracking-[0.12em]"
-              >
-                Global Trade
-              </Link>
-              <Link
-                href="/about"
-                className="text-ivory/75 hover:text-gold transition-colors text-xs uppercase tracking-[0.12em]"
-              >
-                About
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Contact Information Bar */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-4 border-t border-ivory/10">
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.14em] text-gold mb-2">
-              Contact
+            <p className="text-xs text-ivory-light/65 leading-relaxed max-w-sm">
+              Supplier and merchant exporter of fresh Indian red and pink onions sourced from Maharashtra for wholesale importers and distributors.
             </p>
-            <div className="space-y-2.5 text-ivory/70">
+          </div>
+
+          {/* Navigation */}
+          <div className="md:col-span-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory-light/50 mb-4">
+              Navigation
+            </p>
+            <ul className="space-y-2.5 text-xs">
+              {navigationConfig.footerLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-ivory-light/75 hover:text-ivory-light transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Verified Contact Details */}
+          <div className="md:col-span-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory-light/50 mb-4">
+              Export Desk
+            </p>
+            <div className="space-y-3 text-xs text-ivory-light/75">
               <a
                 href={`mailto:${brandConfig.contact.tradeEmail}`}
-                className="flex items-center gap-2.5 hover:text-gold transition-colors"
+                className="flex items-center gap-2.5 hover:text-ivory-light transition-colors break-all"
               >
-                <Mail className="w-3.5 h-3.5 text-gold shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-burgundy-soft shrink-0" />
                 <span>{brandConfig.contact.tradeEmail}</span>
               </a>
               <a
                 href={brandConfig.contact.phoneHref}
-                className="flex items-center gap-2.5 hover:text-gold transition-colors"
+                className="flex items-center gap-2.5 hover:text-ivory-light transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
+                <Phone className="w-3.5 h-3.5 text-burgundy-soft shrink-0" />
                 <span>{brandConfig.contact.phoneDisplay}</span>
               </a>
+              <a
+                href={brandConfig.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 hover:text-ivory-light transition-colors"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-burgundy-soft shrink-0" />
+                <span>WhatsApp: {brandConfig.contact.whatsappDisplay}</span>
+              </a>
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-3.5 h-3.5 text-gold shrink-0 mt-0.5" />
+                <MapPin className="w-3.5 h-3.5 text-burgundy-soft shrink-0 mt-0.5" />
                 <span>
-                  {brandConfig.contact.headquartersCity}, {" "}
+                  {brandConfig.contact.headquartersCity},{" "}
+                  {brandConfig.contact.headquartersState},{" "}
                   {brandConfig.contact.headquartersCountry}
                 </span>
               </div>
             </div>
           </div>
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.14em] text-gold mb-2">
-              Follow
-            </p>
-            {/* Social links would go here, kept minimal */}
-          </div>
         </div>
-      </div>
 
-      {/* Bottom Legal & Commercial Accuracy Bar */}
-      <div className="border-t border-ivory/10 bg-forest-deep/80">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 text-[11px] text-ivory/55">
+        {/* Bottom Legal Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-ivory-light/55">
           <p className="leading-relaxed">
-            © {currentYear} {brandConfig.legalName}. B2B Trade Only. All product specifications, target curcumin percentages, and origin availability are subject to confirmed supplier lot allocation, buyer technical agreement, and third-party Certificate of Analysis verification.
+            © {currentYear} {brandConfig.legalName}. B2B Wholesale Export. All grades, sizes, and seasonal availability are indicative and subject to buyer confirmation.
           </p>
-          <div className="flex items-center gap-4 shrink-0">
-            <Link href="/privacy" className="hover:text-ivory transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-ivory transition-colors">
-              Terms & Conditions
-            </Link>
+          <div className="flex items-center gap-5 shrink-0">
+            {navigationConfig.legalLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="hover:text-ivory-light transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

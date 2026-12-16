@@ -1,51 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --forest: #142d25;
-  --forest-deep: #0d1f19;
-  --forest-light: #1d3e33;
-  --gold: #b99a60;
-  --gold-light: #d2b987;
-  --gold-muted: #8f7443;
-  --ivory: #f5f1e8;
-  --ivory-warm: #ece5d6;
-  --ivory-light: #faf8f3;
-  --charcoal: #202320;
-  --charcoal-muted: #4a4f4a;
-  --turmeric: #c38b23;
-  --turmeric-deep: #9e6e16;
-  --border-light: rgba(20, 45, 37, 0.12);
-  --border-dark: rgba(245, 241, 232, 0.14);
+  --forest: #152d24;
+  --forest-deep: #0e1f19;
+  --forest-light: #1e3d31;
+  --burgundy: #7a263a;
+  --burgundy-deep: #5e1b2b;
+  --burgundy-soft: #963b50;
+  --ivory: #f6f3ec;
+  --ivory-warm: #ece6da;
+  --ivory-light: #faf8f4;
+  --charcoal: #1c1e1c;
+  --charcoal-muted: #4b504b;
+  --border-light: rgba(21, 45, 36, 0.14);
+  --border-dark: rgba(246, 243, 236, 0.14);
 }
 
 @theme inline {
   --color-forest: var(--forest);
   --color-forest-deep: var(--forest-deep);
   --color-forest-light: var(--forest-light);
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
-  --color-gold-muted: var(--gold-muted);
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-deep: var(--burgundy-deep);
+  --color-burgundy-soft: var(--burgundy-soft);
   --color-ivory: var(--ivory);
   --color-ivory-warm: var(--ivory-warm);
   --color-ivory-light: var(--ivory-light);
   --color-charcoal: var(--charcoal);
   --color-charcoal-muted: var(--charcoal-muted);
-  --color-turmeric: var(--turmeric);
-  --color-turmeric-deep: var(--turmeric-deep);
 
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-display), var(--font-manrope), system-ui, sans-serif;
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--ivory);
+  background-color: var(--ivory-light);
   color: var(--charcoal);
 }
 
 body {
-  background-color: var(--ivory);
+  background-color: var(--ivory-light);
   color: var(--charcoal);
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -54,8 +51,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--forest);
-  color: var(--ivory);
+  background-color: var(--burgundy);
+  color: var(--ivory-light);
 }
 
 ::-webkit-scrollbar {
@@ -67,7 +64,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--gold-muted);
+  background: rgba(21, 45, 36, 0.35);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -83,21 +80,4 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-.editorial-rule {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--gold) 20%,
-    var(--gold) 80%,
-    transparent 100%
-  );
-  opacity: 0.35;
-}
-
-.grain-overlay {
-  background-image: radial-gradient(rgba(245, 241, 232, 0.04) 1px, transparent 0);
-  background-size: 24px 24px;
 }
